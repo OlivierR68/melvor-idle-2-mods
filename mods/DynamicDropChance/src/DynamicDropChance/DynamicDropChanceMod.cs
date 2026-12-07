@@ -17,8 +17,9 @@ namespace DynamicDropChance;
 
 /// <summary>
 /// A port of the Melvor Idle mod "Dynamic Drop Chances": the rarer an enemy's drop and the more kills it took without
-/// it, the likelier it gets (up to a cap); dungeon reward tables likewise by completions; skill pets get likelier as
-/// the skill's XP passes what the pet's chance expects. The game's own numbers are changed, so the game's drop table
+/// it, the likelier it gets (up to a cap); dungeon reward tables likewise by completions, skilling drops by the skill's
+/// tries (Skilling.cs), containers' contents by times opened; skill pets get likelier as the skill's XP passes what
+/// the pet's chance expects. The game's own numbers are changed, so the game's drop table
 /// views show the new chances too. Settings and the raised chances are in the window (Mods menu).
 /// </summary>
 public partial class DynamicDropChanceMod : IMod
@@ -31,6 +32,9 @@ public partial class DynamicDropChanceMod : IMod
     BankEntity? _bank;
     readonly Dictionary<Enemy, Source> _enemies = new();
     readonly Dictionary<Dungeon, Source> _dungeons = new();
+    /// <summary>The skilling sources by their group (a skill's name), and the containers by their item.</summary>
+    readonly Dictionary<string, List<Source>> _skills = new();
+    readonly Dictionary<Item, Source> _containers = new();
     /// <summary>The skill pets still to find, with their skill's name.</summary>
     readonly List<(Pet Pet, ChancePerExperienceTrigger Trigger, string Skill, ActivePet? Active)> _pets = new();
     int _frame;
@@ -64,7 +68,7 @@ public partial class DynamicDropChanceMod : IMod
         if (now is not { IsSaveLoaded: true }) now = null;
         if (ReferenceEquals(now, _game)) return;
         _game = now;
-        _enemies.Clear(); _dungeons.Clear(); _pets.Clear();
+        _enemies.Clear(); _dungeons.Clear(); _skills.Clear(); _containers.Clear(); _pets.Clear();
         lock (_lock) _messages.Clear();
         if (now == null) { CloseWindow(); return; }
         try { Attach(now); }
@@ -82,10 +86,12 @@ public partial class DynamicDropChanceMod : IMod
 
         foreach (Enemy enemy in game.Data.GetDataRegistryOutput<Enemy>().GetAllObjects())
             if (enemy.Drops.ItemTables.Count > 0)
-                _enemies[enemy] = new Source(enemy.DisplayName.Text, enemy.Drops, () => combat.Statistics.EnemyKilled.GetValue(enemy), false);
+                _enemies[enemy] = new Source(enemy.DisplayName.Text, Settings.Combat, "kills",
+                    () => combat.Statistics.EnemyKilled.GetValue(enemy), enemy.Drops.ItemTables.Select(Boosts.Of).ToList(), []);
         foreach (Dungeon dungeon in game.Data.GetDataRegistryOutput<Dungeon>().GetAllObjects())
             if (dungeon.Rewards.ItemTables.Count > 0)
-                _dungeons[dungeon] = new Source(dungeon.DisplayName.Text, dungeon.Rewards, () => combat.Statistics.DungeonCompleted.GetValue(dungeon), true);
+                _dungeons[dungeon] = new Source(dungeon.DisplayName.Text, Settings.Dungeon, "completions",
+                    () => combat.Statistics.DungeonCompleted.GetValue(dungeon), dungeon.Rewards.ItemTables.Select(Boosts.Of).ToList(), []);
 
         var active = new Dictionary<Pet, ActivePet>();
         foreach (var entity in game.PetEntities)
@@ -96,6 +102,8 @@ public partial class DynamicDropChanceMod : IMod
             if (pet.Trigger is ChancePerExperienceTrigger trigger)
                 _pets.Add((pet, trigger, skills.GetValueOrDefault(trigger.Component, ""), active.GetValueOrDefault(pet)));
 
+        AttachSkills(game);
+        AttachContainers(game);
         ApplyAll();
 
         combat.Loot.EnemyLooted += (_, e) =>
@@ -118,15 +126,20 @@ public partial class DynamicDropChanceMod : IMod
                 catch (Exception) { }
             };
         }
-        _ctx.Log($"{_enemies.Count} enemies, {_dungeons.Count} dungeons with drop tables, {_pets.Count} skill pets.");
+        _ctx.Log($"{_enemies.Count} enemies, {_dungeons.Count} dungeons with drop tables, " +
+            string.Join(", ", _skills.Select(g => $"{g.Value.Count} {g.Key} sources")) +
+            $", {_containers.Count} containers, {_pets.Count} skill pets.");
     }
 
     bool Found(Item item) => _bank != null && _bank.Statistics.ItemFound.GetValue(item) > 0;
 
-    /// <summary>After a kill or a dungeon: the source's new chances, and a message for the ones that went up.</summary>
+    /// <summary>Every source the mod changes.</summary>
+    IEnumerable<Source> Sources => _enemies.Values.Concat(_dungeons.Values).Concat(_skills.Values.SelectMany(g => g)).Concat(_containers.Values);
+
+    /// <summary>After a kill, a dungeon, an action or an opening: the source's new chances, and a message for the ones that went up.</summary>
     void Update(Source source)
     {
-        var up = Boosts.Apply(source, _settings, Found, !source.IsDungeon || _settings.Dungeons);
+        var up = Boosts.Apply(source, _settings, Found, _settings.IsOn(source.Group));
         if (!_settings.Notify || up.Count == 0) return;
         lock (_lock)
             foreach (Raised r in up)
@@ -136,8 +149,7 @@ public partial class DynamicDropChanceMod : IMod
     /// <summary>Every source and pet from the settings, without messages (a character opens, a setting changes).</summary>
     void ApplyAll()
     {
-        foreach (Source s in _enemies.Values) Boosts.Apply(s, _settings, Found);
-        foreach (Source s in _dungeons.Values) Boosts.Apply(s, _settings, Found, _settings.Dungeons);
+        foreach (Source s in Sources) Boosts.Apply(s, _settings, Found, _settings.IsOn(s.Group));
         foreach (var p in _pets) Boosts.ApplyPet(p.Trigger, _settings, _settings.PetsEnabled);
     }
 

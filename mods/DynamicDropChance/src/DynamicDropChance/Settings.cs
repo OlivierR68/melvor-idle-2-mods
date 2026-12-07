@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
@@ -19,6 +20,11 @@ public sealed class Settings
     public double CustomMultiplier { get; set; } = 1;
     /// <summary>Dungeon reward tables are raised too, by the dungeon's completions.</summary>
     public bool Dungeons { get; set; } = true;
+    /// <summary>
+    /// The skills whose rare drops are raised too, each counted in its own tries (trees hit, catches, pickpockets...),
+    /// and opening containers (geodes, nests, chests: by times opened). Missing ones are on.
+    /// </summary>
+    public Dictionary<string, bool> Skills { get; set; } = new();
     /// <summary>A message in the game when a drop's chance goes up.</summary>
     public bool Notify { get; set; } = true;
 
@@ -26,12 +32,24 @@ public sealed class Settings
     public bool PetsEnabled { get; set; } = true;
     public double PetMultiplier { get; set; } = 1;
 
+    /// <summary>The <see cref="Skills"/> switches, in the window's order.</summary>
+    public static readonly string[] SkillGroups = { "Woodcutting", "Fishing", "Mining", "Firemaking", "Thieving", "Hunting", Opening };
+    public const string Combat = "Combat", Dungeon = "Dungeons", Opening = "Opening";
+
+    /// <summary>Whether a source of <paramref name="group"/> (<see cref="Source.Group"/>) gets raised.</summary>
+    public bool IsOn(string group) => group switch
+    {
+        Combat => true,
+        Dungeon => Dungeons,
+        _ => !Skills.TryGetValue(group, out bool on) || on,
+    };
+
     static readonly JsonSerializerOptions s_json = new() { WriteIndented = true };
 
     public static Settings Load(string file)
     {
         try { return Clean(JsonSerializer.Deserialize<Settings>(File.ReadAllText(file), s_json) ?? new Settings()); }
-        catch (Exception) { return new Settings(); }   // no file yet, or a broken one: the defaults
+        catch (Exception) { return Clean(new Settings()); }   // no file yet, or a broken one: the defaults
     }
 
     /// <summary>Hand-written values out of range go back in it.</summary>
@@ -42,6 +60,8 @@ public sealed class Settings
         s.LootChanceMultiplier = Math.Max(1, s.LootChanceMultiplier);
         s.CustomMultiplier = Math.Max(1, s.CustomMultiplier);
         s.PetMultiplier = Math.Max(1, s.PetMultiplier);
+        s.Skills ??= new();
+        foreach (string group in SkillGroups) s.Skills.TryAdd(group, true);   // so the file lists every switch
         return s;
     }
 

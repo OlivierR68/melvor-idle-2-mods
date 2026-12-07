@@ -5,7 +5,7 @@ A [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) mod fo
 ([source](https://github.com/IsaacOldwood/melvor-idle-mods/tree/main/dynamic-drop-chance)). It rewrites the original
 JavaScript as C# for Melvor Idle 2's engine.
 
-Bad luck does not last forever: the more kills a rare drop takes, the more likely it gets.
+Bad luck does not last forever: the more kills, actions or openings a rare drop takes, the more likely it gets.
 
 Tested with loader 0.3.0 and game v0.11.8.
 
@@ -17,6 +17,26 @@ Tested with loader 0.3.0 and game v0.11.8.
   the item is found for the first time. After that, the drop goes back to its usual chance.
 - **Dungeon rewards.** The same rule applies to dungeon reward tables (Wurm Hunt, Shiftsand Ruins, Glowsquid Caverns),
   counted in completions.
+- **Skilling drops.** The same rule applies to the skills' rare extra items, counted in that skill's tries. A drop
+  rolled on its own (a bird nest per hit) gets its chance multiplied; a pickpocket's rare drop gets its weight
+  multiplied, like an enemy drop. Each skill has its own switch, all on by default:
+
+  | Skill | Rare drops | Counted in |
+  | --- | --- | --- |
+  | Woodcutting | bird, eagle and drake nests, tree seeds | Woodcutting hits (nests), trees cut (seeds) |
+  | Fishing | special items (chests, rings, glowstones, coral...) | catches |
+  | Mining | geodes | rocks hit |
+  | Firemaking | cinders | fires lit |
+  | Thieving | each target's rare drops | successful pickpockets of that target |
+  | Hunting | torag cores, belra crystals | catches of that animal |
+
+  The game counts Woodcutting, Fishing, Mining and Firemaking for the whole skill, not per tree, fishing spot, rock or
+  log, so those drops use the skill's total. Agility marks and Astrology's events are never rare enough (or are not
+  item drops), so they are left alone.
+- **Opening containers.** Geodes, nests, chests and every other item you open in the bank: a rare item in its
+  contents gets likelier with the number of times you have opened that container (the game's own "Times Opened"
+  count, kept in your save). A stack opened at once is rolled with the chances from before; the next opening uses the
+  new ones. This one has its own switch too.
 - **Skill pets.** Melvor Idle 2's pets come from skill XP: the chance per action is *XP gained / scale factor*, and
   the scale factor is about the XP needed for level 99. The pet's chance doubles each time the skill's XP passes that
   amount again: ×2 past 1× the scale factor, ×3 past 2×, and so on. In the original mod, dungeon and slayer area
@@ -62,22 +82,31 @@ dotnet test tests/DynamicDropChance.Tests
   - Custom multiplier (default 1): applied after the maximum
   - Dungeon reward tables too (on by default)
   - Message when a drop's chance goes up (on by default)
+  - Skills and containers: one check each for Woodcutting, Fishing, Mining, Firemaking, Thieving, Hunting and
+    Opening (geodes, nests, chests), all on by default
   - Pets get likelier with the skill's XP (on by default)
   - Pet multiplier (default 1)
-- **Right:** every drop whose chance is raised now, showing the game's chance, the current one and the kill count.
+- **Right:** every drop whose chance is raised now, showing the game's chance, the current one and the count it comes from
+  (kills, completions, catches, times opened...).
   Below it are the skill pets you have not found yet, with their chance per XP.
 
-The settings are kept in `mods\DynamicDropChance\dynamicdropchance.json`.
+The settings are kept in `mods\DynamicDropChance\dynamicdropchance.json`. The skill switches are its `Skills` list:
+
+```json
+"Skills": { "Woodcutting": true, "Fishing": true, "Mining": true, "Firemaking": true, "Thieving": true, "Hunting": true, "Opening": true }
+```
 
 ## How it works
 
 Melvor Mod Loader has no method patching, so the mod changes the game's data in place. That data is the drop tables'
-chances, their items' weights and the pet triggers' scale factors. The mod keeps the game's first values and
+chances, their items' weights, the skills' extra item chances and the pet triggers' scale factors. After a skill's
+chance changes, the mod asks the game to compute that action's stats again, so toolbelt items, upgrades and
+astrology still add to the raised chance as usual. The mod keeps the game's first values and
 computes every change from them. This means changing a setting, or turning a part off, restores the game's own
 numbers exactly. Nothing is written to your save: remove the mod folder, and the next start uses the game's chances.
 
-A drop is updated after each kill of its enemy (or each completion of its dungeon), and every drop is updated when a
-character opens. Pets are updated whenever their skill gains XP.
+A drop is updated after each kill of its enemy (or each completion of its dungeon), after each action of its skill
+(when the skill gains XP), after each opening of its container, and every drop is updated when a character opens. Pets are updated whenever their skill gains XP.
 
 ## Credits
 

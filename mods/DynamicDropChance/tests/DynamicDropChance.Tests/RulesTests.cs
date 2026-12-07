@@ -42,6 +42,34 @@ public class RulesTests
         Assert.True(Weight(int.MaxValue / 128, 0.001, 1_000_000, custom: 1000) <= int.MaxValue / 64);
     }
 
+    // A skilling drop rolled on its own, with the same defaults.
+    static double Chance(double chance, double tries, bool found = false, double max = 5, double custom = 1, bool firstOnly = true) =>
+        Rules.DropChance(chance, tries, found, 0.01, max, custom, firstOnly);
+
+    [Fact]
+    public void A_common_skilling_drop_keeps_its_chance() => Assert.Equal(0.25, Chance(0.25, 1_000_000));
+
+    [Fact]
+    public void A_rare_skilling_drop_is_raised_like_a_weight()
+    {
+        Assert.Equal(0.0008, Chance(0.0008, 0), 12);            // no tries: the game's chance
+        Assert.Equal(0.0016, Chance(0.0008, 1300), 12);         // 1.04 times due: twice
+        Assert.Equal(0.004, Chance(0.0008, 1_000_000), 12);     // at most five times
+        Assert.Equal(0.008, Chance(0.0008, 1_000_000, custom: 2), 12);
+        Assert.Equal(0.0008, Chance(0.0008, 1_000_000, found: true), 12);
+        Assert.Equal(0.004, Chance(0.0008, 1_000_000, found: true, firstOnly: false), 12);
+    }
+
+    [Fact]
+    public void A_skilling_drop_never_goes_past_always() => Assert.Equal(1, Chance(0.01, 1_000_000, max: 1000, custom: 1000));
+
+    [Fact]
+    public void A_skilling_drop_and_a_table_drop_get_the_same_multiplier()
+    {
+        foreach (double tries in new[] { 0.0, 500, 1001, 2600, 1e7 })
+            Assert.Equal(Weight(1000, 0.001, tries) / 1000.0, Chance(0.001, tries) / 0.001, 9);
+    }
+
     [Fact]
     public void A_table_chance_is_multiplied_up_to_always()
     {

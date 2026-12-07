@@ -15,20 +15,47 @@ public static class Rules
     public static double TableChance(double baseChance, double multiplier) => Math.Min(baseChance * Math.Max(1, multiplier), 1);
 
     /// <summary>
+    /// How many times a drop with <paramref name="chance"/> per try was "due" after <paramref name="count"/> tries:
+    /// count × chance, rounded up, at least 1 and at most <paramref name="maxMultiplier"/>, then times
+    /// <paramref name="customMultiplier"/>.
+    /// </summary>
+    public static double Multiplier(double chance, double count, double maxMultiplier, double customMultiplier)
+    {
+        double due = Math.Max(Math.Ceiling(Math.Max(0, count) * chance), 1);
+        return Math.Min(due, Math.Max(1, maxMultiplier)) * Math.Max(1, customMultiplier);
+    }
+
+    /// <summary>
+    /// A drop's chance is raised only when it is at or below <paramref name="threshold"/>, and with
+    /// <paramref name="firstDropOnly"/> only while it was never found.
+    /// </summary>
+    static bool Raises(double chance, bool found, double threshold, bool firstDropOnly) =>
+        chance > 0 && chance <= threshold && !(firstDropOnly && found);
+
+    /// <summary>
     /// The weight of one drop in its table. A drop whose chance per kill (<paramref name="baseDropChance"/>: the
     /// table's chance times the drop's share of the table) is at or below <paramref name="threshold"/> gets its weight
-    /// multiplied by the number of times it was "due": kills × chance, rounded up, at least 1 and at most
-    /// <paramref name="maxMultiplier"/>, then by <paramref name="customMultiplier"/>. With
-    /// <paramref name="firstDropOnly"/>, a drop already found keeps its weight.
+    /// multiplied by <see cref="Multiplier"/>. With <paramref name="firstDropOnly"/>, a drop already found keeps its
+    /// weight.
     /// </summary>
     public static int DropWeight(int baseWeight, double baseDropChance, double kills, bool found,
         double threshold, double maxMultiplier, double customMultiplier, bool firstDropOnly)
     {
-        if (baseWeight <= 0 || baseDropChance > threshold || (firstDropOnly && found)) return baseWeight;
-        double due = Math.Max(Math.Ceiling(kills * baseDropChance), 1);
-        double weight = Math.Floor(baseWeight * Math.Min(due, Math.Max(1, maxMultiplier)) * Math.Max(1, customMultiplier));
+        if (baseWeight <= 0 || !Raises(baseDropChance, found, threshold, firstDropOnly)) return baseWeight;
+        double weight = Math.Floor(baseWeight * Multiplier(baseDropChance, kills, maxMultiplier, customMultiplier));
         // The game adds the weights of a table up in an int.
         return (int)Math.Min(Math.Max(weight, baseWeight), Math.Max(baseWeight, int.MaxValue / 64));
+    }
+
+    /// <summary>
+    /// A skilling drop rolled on its own (a bird nest per hit, a fishing special item per catch): its chance per try,
+    /// raised like <see cref="DropWeight"/> (at most 100%).
+    /// </summary>
+    public static double DropChance(double baseChance, double tries, bool found,
+        double threshold, double maxMultiplier, double customMultiplier, bool firstDropOnly)
+    {
+        if (!Raises(baseChance, found, threshold, firstDropOnly)) return baseChance;
+        return Math.Min(baseChance * Multiplier(baseChance, tries, maxMultiplier, customMultiplier), 1);
     }
 
     /// <summary>

@@ -4,7 +4,7 @@ C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falo
 
 | Mod | What it does |
 | --- | --- |
-| [Dynamic Drop Chances](mods/DynamicDropChance) | The longer a rare enemy or dungeon drop takes, the more likely it gets. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
+| [Dynamic Drop Chances](mods/DynamicDropChance) | The longer a rare drop takes, the more likely it gets: enemy and dungeon drops, skilling drops (nests, geodes, fishing specials, pickpocket rares...) and the contents of geodes, nests and chests. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
 | [Ntfy Me](mods/NtfyMe) | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) (the public server or your own) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
 
 ## Install a mod

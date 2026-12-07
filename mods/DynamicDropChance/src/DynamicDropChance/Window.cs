@@ -76,7 +76,7 @@ public partial class DynamicDropChanceMod
     {
         var left = new VBoxContainer { CustomMinimumSize = new Vector2(380, 0) };
         left.AddThemeConstantOverride("separation", 8);
-        left.AddChild(new Label { Text = "Combat drops", Modulate = Gold });
+        left.AddChild(new Label { Text = "Rare drops", Modulate = Gold });
         left.AddChild(Check("Raise only drops not found yet", _settings.FirstDropOnly, v => _settings.FirstDropOnly = v));
         left.AddChild(Number("Raise drops rarer than (%)", _settings.Threshold * 100, 0.01, 99.99, 0.01, v => _settings.Threshold = v / 100));
         left.AddChild(Number("Maximum multiplier", _settings.MaxMultiplier, 1, 1000, 1, v => _settings.MaxMultiplier = v));
@@ -85,12 +85,19 @@ public partial class DynamicDropChanceMod
         left.AddChild(Check("Dungeon reward tables too (by completions)", _settings.Dungeons, v => _settings.Dungeons = v));
         left.AddChild(Check("Message when a drop's chance goes up", _settings.Notify, v => _settings.Notify = v));
         left.AddChild(new HSeparator());
+        left.AddChild(new Label { Text = "Skills and containers", Modulate = Gold });
+        var skills = new GridContainer { Columns = 2 };
+        foreach (string group in Settings.SkillGroups)
+            skills.AddChild(Check(group == Settings.Opening ? "Opening (geodes, nests, chests)" : group,
+                _settings.IsOn(group), v => _settings.Skills[group] = v));
+        left.AddChild(skills);
+        left.AddChild(new HSeparator());
         left.AddChild(new Label { Text = "Skill pets", Modulate = Gold });
         left.AddChild(Check("Pets get likelier with the skill's XP", _settings.PetsEnabled, v => _settings.PetsEnabled = v));
         left.AddChild(Number("Pet multiplier", _settings.PetMultiplier, 1, 1000, 0.1, v => _settings.PetMultiplier = v));
         left.AddChild(new Label
         {
-            Text = "A drop rarer than the limit is multiplied by kills × its chance (rounded up), up to the maximum, " +
+            Text = "A drop rarer than the limit is multiplied by tries × its chance (rounded up), up to the maximum, " +
                    "then by the custom multiplier. A pet's chance doubles, triples... each time the skill's XP passes " +
                    "what the pet expects again.",
             Modulate = Dim, AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(380, 0),
@@ -135,12 +142,12 @@ public partial class DynamicDropChanceMod
         if (_drops == null || _petList == null || _dropsTitle == null) return;
         _drops.Clear();
         _petList.Clear();
-        var raised = _enemies.Values.Concat(_dungeons.Values).SelectMany(Boosts.Changed)
+        var raised = Sources.SelectMany(Boosts.Changed)
             .OrderBy(r => r.BaseChance).ToList();
         _dropsTitle.Text = $"Drops with a raised chance ({raised.Count})";
         foreach (Raised r in raised)
             _drops.AddItem($"{Name(r.Item)} from {r.Source.Name}: {OneIn(r.BaseChance)} → {OneIn(r.Chance)}" +
-                $" ({r.Source.Count():N0} {(r.Source.IsDungeon ? "completions" : "kills")})", r.Item.Icon);
+                $" ({r.Source.Count():N0} {r.Source.Unit})", r.Item.Icon);
         foreach (var (pet, trigger, skill, active) in _pets.OrderBy(p => p.Skill))
         {
             if (active is { IsUnlocked: true }) continue;
