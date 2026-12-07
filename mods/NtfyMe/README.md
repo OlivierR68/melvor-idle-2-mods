@@ -12,7 +12,9 @@ Tested with loader 0.3.0 and game v0.11.8.
 
 1. On the tablet: install the **ntfy** app and subscribe to a topic. Pick a name nobody can guess
    (`melvor-drops-pick-your-own`), since anyone who knows it can read the messages.
-2. Build the mod (the [.NET 10 SDK](https://dotnet.microsoft.com/download) is needed once), with the game closed:
+2. Close the game and extract `releases/NtfyMe-<version>.zip` (from this repository, or Nexus Mods) into the game
+   folder (in Steam: right-click Melvor Idle 2, then Manage, then Browse local files): it puts `NtfyMe.dll` in `mods\NtfyMe\`. Or build it
+   yourself (the [.NET 10 SDK](https://dotnet.microsoft.com/download) is needed once), with the game closed:
 
    ```
    cd mods/NtfyMe

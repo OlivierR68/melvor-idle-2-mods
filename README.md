@@ -10,8 +10,8 @@ C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falo
 ## Install a mod
 
 1. Install Melvor Mod Loader. Its README covers this.
-2. Take the mod's zip from [`releases/`](releases) (or Nexus Mods) and extract it into the game folder, with the game
-   closed: it holds `mods\<ModName>\<ModName>.dll`. Or build the mod yourself (below): the build writes it straight
+2. Take the mod's zip from [`releases/`](releases) (or Nexus Mods) and extract it into the game folder (in Steam: right-click Melvor Idle 2, then Manage, then Browse local files),
+   with the game closed: it holds `mods\<ModName>\<ModName>.dll`. Or build the mod yourself (below): the build writes it straight
    into the game's `mods\<ModName>\` folder.
 3. In the game, open a character, then **Mods** (top bar, or F1) and pick the mod's window.
 
