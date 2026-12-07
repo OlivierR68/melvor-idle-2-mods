@@ -2,10 +2,10 @@
 
 C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader).
 
-| Mod | What it does |
-| --- | --- |
-| [Dynamic Drop Chances](mods/DynamicDropChance) | The longer a rare drop takes, the more likely it gets: enemy and dungeon drops, skilling drops (nests, geodes, fishing specials, pickpocket rares...) and the contents of geodes, nests and chests. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
-| [Ntfy Me](mods/NtfyMe) | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) (the public server or your own) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
+| Mod | Version | What it does |
+| --- | --- | --- |
+| [Dynamic Drop Chances](mods/DynamicDropChance) | 0.2.0 | The longer a rare drop takes, the more likely it gets: enemy and dungeon drops, skilling drops (nests, geodes, fishing specials, pickpocket rares...) and the contents of geodes, nests and chests. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
+| [Ntfy Me](mods/NtfyMe) | 0.3.0 | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) (the public server or your own) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
 
 ## Install a mod
 
@@ -14,6 +14,19 @@ C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falo
    closed: it holds `mods\<ModName>\<ModName>.dll`. Or build the mod yourself (below): the build writes it straight
    into the game's `mods\<ModName>\` folder.
 3. In the game, open a character, then **Mods** (top bar, or F1) and pick the mod's window.
+
+From a clone of this repository, `install.ps1` does step 2 for every mod at once, and only for the mods whose version
+changed: it reads the version of each installed DLL and copies a zip's mod only when it differs. Close the game
+first (it locks the mods). Settings files in the game's mod folders are kept.
+
+```
+.\install.ps1                  # every mod whose version changed
+.\install.ps1 NtfyMe           # only the ones named
+.\install.ps1 -Release         # make the zips first (release.ps1), then install
+.\install.ps1 -Force           # reinstall even when the version is the same
+```
+
+It also warns when the old `mods\DropNotify` is still installed next to Ntfy Me.
 
 ## Build
 
@@ -41,7 +54,8 @@ failing test stops it), builds it in Release into a temporary folder (so the gam
 ```
 
 If Windows refuses to run scripts: `powershell -ExecutionPolicy Bypass -File .\release.ps1`. Bump `<Version>` in the
-mod's project before a new release, then commit the new zip.
+mod's project (and in the table above) before a new release, then commit the new zip: `install.ps1` installs a
+mod again only when that version changed.
 
 ## Layout
 
@@ -49,7 +63,8 @@ mod's project before a new release, then commit the new zip.
 mods/
   <ModName>/        one folder per mod: its project, README and any tests
 releases/           the built mods, one zip each (release.ps1)
-release.ps1
+release.ps1         makes the zips
+install.ps1         installs the zips whose version changed into the game
 ```
 
 Each new mod goes into its own folder under `mods/` and gets a row in the table above.
