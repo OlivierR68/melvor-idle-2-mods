@@ -11,7 +11,7 @@
     <!-- Where the game is installed; or: dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Melvor Idle 2" -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2</GameDir>
 
-    <!-- Builds straight into the game: mods\DropNotify\DropNotify.dll -->
+    <!-- Builds straight into the game: mods\NtfyMe\NtfyMe.dll -->
     <OutputPath>$(GameDir)\mods\$(AssemblyName)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
