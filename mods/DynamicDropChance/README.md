@@ -51,7 +51,8 @@ The original mod's stronghold gem setting is not ported because Melvor Idle 2 ha
 ## Install
 
 1. Install [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader).
-2. Put `DynamicDropChance.dll` in `mods\DynamicDropChance\` inside the game folder, or build it yourself (below).
+2. Extract `releases/DynamicDropChance-<version>.zip` (from this repository, or Nexus Mods) into the game folder: it
+   puts `DynamicDropChance.dll` in `mods\DynamicDropChance\`. Or build it yourself (below).
 3. In the game, open a character, then **Mods** (top bar, or F1) → **Dynamic drop chances**.
 
 ## Build
