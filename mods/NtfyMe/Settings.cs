@@ -4,7 +4,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace DropNotify;
+namespace NtfyMe;
 
 /// <summary>What a notification waits for, like Action Queue's "until" goals.</summary>
 public enum RuleKind
@@ -40,10 +40,12 @@ public sealed class Rule
     public int Amount { get; set; } = 1;
 }
 
-/// <summary>dropnotify.json next to the DLL: where to send (an ntfy server and topic) and the notifications.</summary>
+/// <summary>ntfyme.json next to the DLL: where to send (an ntfy server and topic) and the notifications.</summary>
 public sealed class Settings
 {
-    public string Server { get; set; } = "https://ntfy.sh";
+    public const string DefaultServer = "https://ntfy.sh";
+    /// <summary>The ntfy server: the public one, or your own (self-hosted).</summary>
+    public string Server { get; set; } = DefaultServer;
     public string Topic { get; set; } = "";
     /// <summary>ntfy priority, 1 (min) to 5 (max); 4 makes the phone buzz.</summary>
     public int Priority { get; set; } = 4;

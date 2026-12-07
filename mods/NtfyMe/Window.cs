@@ -6,13 +6,13 @@ using GamesByMalcs.Melvor2.Data.Items;
 using Godot;
 using MelvorModLoader;
 
-namespace DropNotify;
+namespace NtfyMe;
 
 /// <summary>
 /// The window: the notifications on the left (each with edit and remove), the form that adds or edits one on the
 /// right ("when" [kind], how many, which item or skill, like Action Queue's "until"), the ntfy topic at the bottom.
 /// </summary>
-public partial class DropNotifyMod
+public partial class NtfyMeMod
 {
     static readonly Color Gold = new(0.9f, 0.75f, 0.35f), Dim = new(0.65f, 0.65f, 0.65f);
     static readonly (RuleKind Kind, string Text)[] Kinds =
@@ -34,7 +34,7 @@ public partial class DropNotifyMod
     List<string> _skillIds = new(), _taskIds = new(), _rankIds = new();
     SpinBox? _amount;
     TextureRect? _itemIcon;
-    LineEdit? _search, _topic;
+    LineEdit? _search, _topic, _server;
     ItemList? _results;
     Button? _save, _cancel;
 
@@ -47,6 +47,7 @@ public partial class DropNotifyMod
         if (_layer is { Visible: true }) { _layer.Visible = false; return; }
         if (_game == null) { _ctx.Log("Open a character first."); return; }
         if (_layer == null) BuildPanel();
+        _server!.Text = _settings.Server == Settings.DefaultServer ? "" : _settings.Server;
         _topic!.Text = _settings.Topic;
         NewForm();
         FillList();
@@ -72,7 +73,7 @@ public partial class DropNotifyMod
         column.AddThemeConstantOverride("separation", 10);
 
         var head = new HBoxContainer();
-        var title = new Label { Text = "DROP NOTIFICATIONS", Modulate = Gold, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var title = new Label { Text = "NTFY ME", Modulate = Gold, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         title.AddThemeFontSizeOverride("font_size", 22);
         head.AddChild(title);
         var close = new Button { Text = "Close" };
@@ -89,16 +90,28 @@ public partial class DropNotifyMod
         column.AddChild(columns);
 
         column.AddChild(new HSeparator());
+        var server = new HBoxContainer();
+        server.AddChild(new Label { Text = "ntfy server", CustomMinimumSize = new Vector2(90, 0) });
+        // Empty: the public server. Your own: its address (https://ntfy.example.com).
+        _server = new LineEdit { PlaceholderText = Settings.DefaultServer, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _server.TextChanged += text =>
+        {
+            text = text.Trim();
+            _settings.Server = text == "" ? Settings.DefaultServer : text.Contains("://") ? text : "https://" + text;
+            _settings.Save(_file);
+        };
+        server.AddChild(_server);
+        column.AddChild(server);
         var bottom = new HBoxContainer();
-        bottom.AddChild(new Label { Text = "ntfy topic" });
+        bottom.AddChild(new Label { Text = "ntfy topic", CustomMinimumSize = new Vector2(90, 0) });
         _topic = new LineEdit { PlaceholderText = "the topic your tablet subscribes to", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _topic.TextChanged += text => { _settings.Topic = text.Trim(); _settings.Save(_file); };
         bottom.AddChild(_topic);
         var test = new Button { Text = "Send a test" };
         test.Pressed += () =>
         {
-            Ntfy.Send(_settings, "Melvor Idle 2", "Drop notifications work.", "white_check_mark");
-            SetStatus(_settings.Topic == "" ? "Set a topic first." : $"Test sent to \"{_settings.Topic}\".");
+            Ntfy.Send(_settings, "Melvor Idle 2", "Ntfy Me works.", "white_check_mark");
+            SetStatus(_settings.Topic == "" ? "Set a topic first." : $"Test sent to \"{_settings.Topic}\" on {_settings.Server}.");
         };
         bottom.AddChild(test);
         column.AddChild(bottom);

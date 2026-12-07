@@ -5,7 +5,7 @@ C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falo
 | Mod | What it does |
 | --- | --- |
 | [Dynamic Drop Chances](mods/DynamicDropChance) | The longer a rare enemy or dungeon drop takes, the more likely it gets. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
-| [Drop Notify](mods/DropNotify) | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
+| [Ntfy Me](mods/NtfyMe) | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) (the public server or your own) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
 
 ## Install a mod
 
@@ -19,7 +19,7 @@ Each mod builds against the game's own DLLs. You need the [.NET 10 SDK](https://
 Close the game first, since it locks the mod's DLL while it runs.
 
 ```
-cd mods/DropNotify
+cd mods/NtfyMe
 dotnet build -c Release
 ```
 

@@ -1,4 +1,4 @@
-# Drop Notify
+# Ntfy Me
 
 A [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) mod: a notification on your phone or
 tablet when something you chose happens in the game: an item drops, you own a number of an item, only a number of
@@ -15,13 +15,13 @@ Tested with loader 0.3.0 and game v0.11.8.
 2. Build the mod (the [.NET 10 SDK](https://dotnet.microsoft.com/download) is needed once), with the game closed:
 
    ```
-   cd mods/DropNotify
+   cd mods/NtfyMe
    dotnet build -c Release
    ```
 
-   It builds into the game: `mods\DropNotify\DropNotify.dll`. Another Steam library:
+   It builds into the game: `mods\NtfyMe\NtfyMe.dll`. Another Steam library:
    `dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Melvor Idle 2"`.
-3. In the game, open a character, then **Mods** (top bar, or F1) → **Drop notifications**: type the same topic at
+3. In the game, open a character, then **Mods** (top bar, or F1) → **Ntfy Me**: type the same topic at
    the bottom and press **Send a test**.
 
 ## The window
@@ -33,7 +33,7 @@ Tested with loader 0.3.0 and game v0.11.8.
   skill" or one skill, then "Any tier" or one (Novice, Easy, Adept...), then "Any task" or one of its unfinished
   tasks with its count (8 / 20). A rank: "Any skill" or
   one, then "Any new rank" or one rank. The pencil fills the form with that notification; **Save changes** or **Cancel**.
-- **Bottom:** the ntfy topic and **Send a test**.
+- **Bottom:** the ntfy server (empty for the public ntfy.sh, or your own server's address, such as `https://ntfy.example.com`), the topic and **Send a test**.
 
 ## What it sends
 
@@ -51,7 +51,7 @@ Tested with loader 0.3.0 and game v0.11.8.
 
 ## Settings
 
-`mods\DropNotify\dropnotify.json`, written by the window; it can be edited by hand with the game closed:
+`mods\NtfyMe\ntfyme.json`, written by the window; it can be edited by hand with the game closed:
 
 ```json
 {
@@ -69,8 +69,12 @@ Tested with loader 0.3.0 and game v0.11.8.
 
 `Kind` is `Drop`, `Own`, `Left`, `Level`, `MasteryTask` (with `Skill`, `Tier`: 0 for the easiest, -1 for any, and `Task`, "" for any) or `MasteryRank`
 (with `Skill` and `Rank`, "" for any). Items are game ids or item names. `Priority` goes from 1 (silent) to 5
-(urgent). `Server` can point to your own ntfy server. Version 0.1.0's `"Items"` list is turned into `Drop` rules.
+(urgent). `Server` is the ntfy server (the window sets it too). Version 0.1.0's `"Items"` list is turned into `Drop` rules.
 
-The log is `MelvorModLoader.log` in the game folder (lines starting with `[DropNotify]`).
+The log is `MelvorModLoader.log` in the game folder (lines starting with `[NtfyMe]`).
 
-Uninstall: delete `mods\DropNotify`.
+Uninstall: delete `mods\NtfyMe`.
+
+Coming from Drop Notify (this mod's old name): build Ntfy Me, then delete `mods\DropNotify` with the game closed.
+Ntfy Me takes over your topic and notifications from `dropnotify.json` the first time it starts. While both are
+installed, every notification is sent twice, and the log says so.

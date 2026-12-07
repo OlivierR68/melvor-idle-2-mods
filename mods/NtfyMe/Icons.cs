@@ -1,7 +1,7 @@
 using System;
 using Godot;
 
-namespace DropNotify;
+namespace NtfyMe;
 
 /// <summary>The window's small icons (edit, remove), drawn in code: mods have no editor icons to borrow.</summary>
 internal static class Icons

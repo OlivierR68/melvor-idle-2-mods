@@ -6,7 +6,7 @@ using GamesByMalcs.Melvor2;
 using GamesByMalcs.Melvor2.Components.MasteryGuild;
 using GamesByMalcs.Melvor2.Entities;
 
-namespace DropNotify;
+namespace NtfyMe;
 
 /// <summary>The Mastery Guild as the notifications see it: every skill's guild, its tasks and its ranks.</summary>
 internal static class Mastery

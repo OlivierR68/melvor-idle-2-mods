@@ -9,7 +9,7 @@ using GamesByMalcs.Melvor2.Entities.Bank;
 using Godot;
 using MelvorModLoader;
 
-namespace DropNotify;
+namespace NtfyMe;
 
 /// <summary>
 /// Sends a notification to the phone or tablet (through ntfy) when one of the player's rules is met: an item goes
@@ -17,7 +17,7 @@ namespace DropNotify;
 /// Messages of the same rule close together are added up (<see cref="Settings.CooldownSeconds"/>), and the ones met
 /// during offline progress arrive together when the game is back. The window (Mods menu) edits the rules.
 /// </summary>
-public partial class DropNotifyMod : IMod
+public partial class NtfyMeMod : IMod
 {
     ModContext _ctx = null!;
     string _file = "";
@@ -49,10 +49,14 @@ public partial class DropNotifyMod : IMod
     public void OnLoad(ModContext ctx)
     {
         _ctx = ctx;
-        _file = Path.Combine(ctx.Directory, "dropnotify.json");
-        _settings = Settings.Load(_file);
+        _file = Path.Combine(ctx.Directory, "ntfyme.json");
+        // The mod was called Drop Notify: its settings come along the first time.
+        string old = Path.Combine(ctx.Directory, "..", "DropNotify", "dropnotify.json");
+        _settings = Settings.Load(File.Exists(_file) || !File.Exists(old) ? _file : old);
         _settings.Save(_file);
-        ctx.AddWindow("Drop notifications", Toggle);
+        if (File.Exists(Path.Combine(ctx.Directory, "..", "DropNotify", "DropNotify.dll")))
+            ctx.Log("mods\\DropNotify is still installed: delete it, or every notification is sent twice.");
+        ctx.AddWindow("Ntfy Me", Toggle);
         ctx.Frame += OnFrame;
         ctx.Log($"Ready: {_settings.Rules.Count} notification(s), topic {(_settings.Topic == "" ? "not set" : "set")}.");
     }

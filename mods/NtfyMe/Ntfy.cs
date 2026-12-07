@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 
-namespace DropNotify;
+namespace NtfyMe;
 
 /// <summary>
 /// Sends a notification through ntfy (https://ntfy.sh): the ntfy app on the tablet, subscribed to the same topic,
@@ -28,7 +28,7 @@ public static class Ntfy
             tags = tags.Split(','),
             priority = Math.Clamp(settings.Priority, 1, 5),
         };
-        string server = settings.Server.TrimEnd('/');
+        string server = (string.IsNullOrWhiteSpace(settings.Server) ? Settings.DefaultServer : settings.Server.Trim()).TrimEnd('/');
         Task.Run(async () =>
         {
             try
