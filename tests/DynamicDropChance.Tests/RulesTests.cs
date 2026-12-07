@@ -1,0 +1,64 @@
+using DynamicDropChance;
+using Xunit;
+
+public class RulesTests
+{
+    // The original mod's defaults: first drop only, 1% threshold, x5 at most, no custom multiplier.
+    static int Weight(int weight, double chance, double kills, bool found = false, double max = 5, double custom = 1, bool firstOnly = true) =>
+        Rules.DropWeight(weight, chance, kills, found, 0.01, max, custom, firstOnly);
+
+    [Fact]
+    public void A_common_drop_keeps_its_weight() => Assert.Equal(10, Weight(10, 0.2, 10_000));
+
+    [Fact]
+    public void A_rare_drop_is_raised_by_kills_times_its_chance()
+    {
+        Assert.Equal(1, Weight(1, 0.001, 0));       // no kills: as the game has it
+        Assert.Equal(1, Weight(1, 0.001, 1000));    // once due
+        Assert.Equal(2, Weight(1, 0.001, 1001));    // past it: twice
+        Assert.Equal(3, Weight(1, 0.001, 2500));
+    }
+
+    [Fact]
+    public void The_raise_stops_at_the_maximum_then_takes_the_custom_multiplier()
+    {
+        Assert.Equal(5, Weight(1, 0.001, 1_000_000));
+        Assert.Equal(10, Weight(1, 0.001, 1_000_000, custom: 2));
+        Assert.Equal(20, Weight(1, 0.001, 1_000_000, max: 20));
+    }
+
+    [Fact]
+    public void A_found_drop_goes_back_unless_every_drop_is_raised()
+    {
+        Assert.Equal(1, Weight(1, 0.001, 3000, found: true));
+        Assert.Equal(3, Weight(1, 0.001, 3000, found: true, firstOnly: false));
+    }
+
+    [Fact]
+    public void A_weight_never_goes_down_nor_overflows()
+    {
+        Assert.Equal(0, Weight(0, 0, 10_000));
+        Assert.True(Weight(int.MaxValue / 128, 0.001, 1_000_000, custom: 1000) >= int.MaxValue / 128);
+        Assert.True(Weight(int.MaxValue / 128, 0.001, 1_000_000, custom: 1000) <= int.MaxValue / 64);
+    }
+
+    [Fact]
+    public void A_table_chance_is_multiplied_up_to_always()
+    {
+        Assert.Equal(0.3, Rules.TableChance(0.3, 1), 9);
+        Assert.Equal(0.6, Rules.TableChance(0.3, 2), 9);
+        Assert.Equal(1, Rules.TableChance(0.75, 4));
+        Assert.Equal(0.3, Rules.TableChance(0.3, 0.5), 9);   // never below the game's
+    }
+
+    [Fact]
+    public void A_pet_gets_likelier_each_time_the_xp_passes_its_scale_again()
+    {
+        const double scale = 13_034_431;
+        Assert.Equal(scale, Rules.PetScaleFactor(scale, 0, 1));
+        Assert.Equal(scale, Rules.PetScaleFactor(scale, scale, 1));
+        Assert.Equal(scale / 2, Rules.PetScaleFactor(scale, scale + 1, 1));
+        Assert.Equal(scale / 3, Rules.PetScaleFactor(scale, 2.5 * scale, 1));
+        Assert.Equal(scale / 4, Rules.PetScaleFactor(scale, 1, 4));
+    }
+}

@@ -1,0 +1,85 @@
+# Dynamic Drop Chances for Melvor Idle 2
+
+A [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) mod for Melvor Idle 2, ported from
+[Dynamic Drop Chances](https://mod.io/g/melvoridle/m/dynamic-drop-chances) for Melvor Idle by Isaac Oldwood
+([source](https://github.com/IsaacOldwood/melvor-idle-mods/tree/main/dynamic-drop-chance)). It rewrites the original
+JavaScript as C# for Melvor Idle 2's engine.
+
+Bad luck does not last forever: the more kills a rare drop takes, the more likely it gets.
+
+Tested with loader 0.3.0 and game v0.11.8.
+
+## What it does
+
+- **Enemy drops.** A drop whose chance per kill is at most 1% (you can change this limit) gets its weight in the
+  drop table multiplied by *kills × its chance*, rounded up. Example: a 1 in 1,000 drop becomes twice as likely
+  after 1,000 kills and three times as likely after 2,000, up to a maximum of ×5. By default this applies only until
+  the item is found for the first time. After that, the drop goes back to its usual chance.
+- **Dungeon rewards.** The same rule applies to dungeon reward tables (Wurm Hunt, Shiftsand Ruins, Glowsquid Caverns),
+  counted in completions.
+- **Skill pets.** Melvor Idle 2's pets come from skill XP: the chance per action is *XP gained / scale factor*, and
+  the scale factor is about the XP needed for level 99. The pet's chance doubles each time the skill's XP passes that
+  amount again: ×2 past 1× the scale factor, ×3 past 2×, and so on. In the original mod, dungeon and slayer area
+  pets get likelier with clears in the same way. Melvor Idle 2 does not have those pets yet.
+- **Loot chance.** An optional multiplier for each drop table's chance to give anything (up to 100%).
+- The mod changes the game's own drop tables, so the game's "view drops" windows show the new chances.
+- A short message at the top of the screen when a drop's chance goes up. The original mod showed a game
+  notification for this.
+
+The original mod's stronghold gem setting is not ported because Melvor Idle 2 has no strongholds yet.
+
+## Install
+
+1. Install [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader).
+2. Put `DynamicDropChance.dll` in `mods\DynamicDropChance\` inside the game folder, or build it yourself (below).
+3. In the game, open a character, then **Mods** (top bar, or F1) → **Dynamic drop chances**.
+
+## Build
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). Close the game first, then run:
+
+```
+dotnet build src/DynamicDropChance -c Release
+```
+
+The build writes the mod straight into the game folder: `mods\DynamicDropChance\DynamicDropChance.dll`. If the game is
+in another Steam library, add
+`-p:GameDir="D:\SteamLibrary\steamapps\common\Melvor Idle 2"`.
+
+To run the tests (they cover the drop and pet calculations and do not need the game installed):
+
+```
+dotnet test tests/DynamicDropChance.Tests
+```
+
+## The window
+
+- **Left: settings.** They take effect as soon as you change them.
+  - Raise only drops not found yet (on by default)
+  - Raise drops rarer than (%) (default 1%)
+  - Maximum multiplier (default 5)
+  - Loot chance multiplier (default 1)
+  - Custom multiplier (default 1): applied after the maximum
+  - Dungeon reward tables too (on by default)
+  - Message when a drop's chance goes up (on by default)
+  - Pets get likelier with the skill's XP (on by default)
+  - Pet multiplier (default 1)
+- **Right:** every drop whose chance is raised now, showing the game's chance, the current one and the kill count.
+  Below it are the skill pets you have not found yet, with their chance per XP.
+
+The settings are kept in `mods\DynamicDropChance\dynamicdropchance.json`.
+
+## How it works
+
+Melvor Mod Loader has no method patching, so the mod changes the game's data in place. That data is the drop tables'
+chances, their items' weights and the pet triggers' scale factors. The mod keeps the game's first values and
+computes every change from them. This means changing a setting, or turning a part off, restores the game's own
+numbers exactly. Nothing is written to your save: remove the mod folder, and the next start uses the game's chances.
+
+A drop is updated after each kill of its enemy (or each completion of its dungeon), and every drop is updated when a
+character opens. Pets are updated whenever their skill gains XP.
+
+## Credits
+
+The idea and the rules come from Isaac Oldwood's Dynamic Drop Chances for Melvor Idle. This port is written from
+scratch for Melvor Idle 2.
