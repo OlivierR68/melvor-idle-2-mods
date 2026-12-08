@@ -4,6 +4,7 @@ C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falo
 
 | Mod | Version | What it does |
 | --- | --- | --- |
+| [Colliers Pickaxe](mods/ColliersPickaxe) | 0.1.0 | A new Mining tool: +1 Coal each time a rock breaks (+2 once repaired at Smithing 72). Found damaged in Geodes, about as rare as the Gold Nugget. |
 | [Dynamic Drop Chances](mods/DynamicDropChance) | 0.2.0 | The longer a rare drop takes, the more likely it gets: enemy and dungeon drops, skilling drops (nests, geodes, fishing specials, pickpocket rares...) and the contents of geodes, nests and chests. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
 | [Ntfy Me](mods/NtfyMe) | 0.3.0 | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) (the public server or your own) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
 

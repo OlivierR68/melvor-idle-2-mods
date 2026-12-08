@@ -1,0 +1,874 @@
+{
+ "Namespace": "MelvorBase",
+ "GlobalModifierDescriptions": [],
+ "ComponentModifierDescriptions": [],
+ "Objects": {
+  "Item": [
+   {
+    "Id": "YewLog",
+    "DisplayName": {
+     "Singular": "Yew Log",
+     "Plural": "Yew Logs"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/YewLog.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 73
+    },
+    "Capabilities": {},
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Woodcutting",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Farming",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Ranching",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Firemaking",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Quests",
+      "IsProduct": true,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Fletching",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Runecrafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Beastcrafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Herblore",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Shop",
+      "IsProduct": false,
+      "IsIngredient": true
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "Stone",
+    "DisplayName": {
+     "Singular": "Stone",
+     "Plural": "Stone"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/Stone.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 2
+    },
+    "Capabilities": {},
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Mining",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Quests",
+      "IsProduct": true,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Ranching",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Crafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Shop",
+      "IsProduct": false,
+      "IsIngredient": true
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "Geode",
+    "DisplayName": {
+     "Singular": "Geode",
+     "Plural": "Geodes"
+    },
+    "Description": "Can be opened for rewards.",
+    "Icon": "res://Assets/Items/Geode.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 28
+    },
+    "Capabilities": {
+     "MelvorBase:Openable": {
+      "AlwaysDrops": [
+       {
+        "Item": "MelvorBase:GeodeDust",
+        "Quantity": 10
+       }
+      ],
+      "DropTable": [
+       {
+        "Item": "MelvorBase:Stone",
+        "MinQuantity": 10,
+        "MaxQuantity": 100,
+        "Weight": 200
+       },
+       {
+        "Item": "MelvorBase:Coal",
+        "MinQuantity": 10,
+        "MaxQuantity": 100,
+        "Weight": 175
+       },
+       {
+        "Item": "MelvorBase:MithrilOre",
+        "MinQuantity": 1,
+        "MaxQuantity": 10,
+        "Weight": 80
+       },
+       {
+        "Item": "MelvorBase:AdamantiteOre",
+        "MinQuantity": 1,
+        "MaxQuantity": 10,
+        "Weight": 60
+       },
+       {
+        "Item": "MelvorBase:RuniteOre",
+        "MinQuantity": 1,
+        "MaxQuantity": 10,
+        "Weight": 40
+       },
+       {
+        "Item": "MelvorBase:DawnsteelOre",
+        "MinQuantity": 1,
+        "MaxQuantity": 10,
+        "Weight": 20
+       },
+       {
+        "Item": "MelvorBase:DragoniteOre",
+        "MinQuantity": 1,
+        "MaxQuantity": 10,
+        "Weight": 10
+       },
+       {
+        "Item": "MelvorBase:UncutTopaz",
+        "MinQuantity": 1,
+        "MaxQuantity": 5,
+        "Weight": 100
+       },
+       {
+        "Item": "MelvorBase:UncutSapphire",
+        "MinQuantity": 1,
+        "MaxQuantity": 5,
+        "Weight": 80
+       },
+       {
+        "Item": "MelvorBase:UncutRuby",
+        "MinQuantity": 1,
+        "MaxQuantity": 5,
+        "Weight": 60
+       },
+       {
+        "Item": "MelvorBase:UncutEmerald",
+        "MinQuantity": 1,
+        "MaxQuantity": 5,
+        "Weight": 40
+       },
+       {
+        "Item": "MelvorBase:UncutDiamond",
+        "MinQuantity": 1,
+        "MaxQuantity": 5,
+        "Weight": 20
+       },
+       {
+        "Item": "MelvorBase:UncutJadestone",
+        "MinQuantity": 1,
+        "MaxQuantity": 5,
+        "Weight": 10
+       },
+       {
+        "Item": "MelvorBase:StonersPickaxeDamaged",
+        "MinQuantity": 1,
+        "MaxQuantity": 1,
+        "Weight": 20
+       },
+       {
+        "Item": "MelvorBase:EssenceImbuedPickaxeDamaged",
+        "MinQuantity": 1,
+        "MaxQuantity": 1,
+        "Weight": 8
+       },
+       {
+        "Item": "MelvorBase:InfernalPickaxeDamaged",
+        "MinQuantity": 1,
+        "MaxQuantity": 1,
+        "Weight": 1
+       },
+       {
+        "Item": "MelvorBase:GoldNugget",
+        "MinQuantity": 1,
+        "MaxQuantity": 1,
+        "Weight": 10
+       }
+      ],
+      "Requirements": null
+     }
+    },
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Mining",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Quests",
+      "IsProduct": true,
+      "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "RuniteBar",
+    "DisplayName": {
+     "Singular": "Runite Bar",
+     "Plural": "Runite Bars"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/RuniteBar.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 137
+    },
+    "Capabilities": {},
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Ranching",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": true,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Quests",
+      "IsProduct": true,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Crafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Beastcrafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Shop",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Upgrade",
+      "IsProduct": false,
+      "IsIngredient": true
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "Coal",
+    "DisplayName": {
+     "Singular": "Coal",
+     "Plural": "Coal"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/CoalOre.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 5
+    },
+    "Capabilities": {},
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Mining",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Farming",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Quests",
+      "IsProduct": true,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Herblore",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "GoldNugget",
+    "DisplayName": {
+     "Singular": "Gold Nugget",
+     "Plural": "Gold Nuggets"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/GoldNugget.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 1
+    },
+    "Capabilities": {},
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Mining",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Shop",
+      "IsProduct": false,
+      "IsIngredient": true
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "StonersPickaxeDamaged",
+    "DisplayName": {
+     "Singular": "Stoner's Pickaxe (Damaged)",
+     "Plural": "Stoner's Pickaxe (Damaged)"
+    },
+    "Description": "Maybe you should repair this in Smithing.",
+    "Icon": "res://Assets/Items/StonersPickaxeDamaged.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 1
+    },
+    "Capabilities": {
+     "MelvorBase:Toolbelt": {
+      "FitsInSlot": "MelvorBase:MiningTool",
+      "Requirements": [],
+      "Bonuses": {
+       "Global": [],
+       "Component": [
+        {
+         "Stat": {
+          "StatsType": "MelvorBase:MiningAction",
+          "Name": "StoneItemChance"
+         },
+         "FromContext": null,
+         "Value": 0.025,
+         "Condition": null,
+         "LocalContext": {
+          "Component": {
+           "Entity": "MelvorBase:Mining",
+           "Component": "Action"
+          },
+          "Category": null,
+          "Recipe": null,
+          "Item": null
+         },
+         "Scaling": null
+        }
+       ],
+       "CombatEffect": []
+      },
+      "CanEquipQuantity": false,
+      "ConsumesOn": null
+     }
+    },
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Mining",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "StonersPickaxe",
+    "DisplayName": {
+     "Singular": "Stoner's Pickaxe",
+     "Plural": "Stoner's Pickaxe"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/StonersPickaxe.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 51680
+    },
+    "Capabilities": {
+     "MelvorBase:Toolbelt": {
+      "FitsInSlot": "MelvorBase:MiningTool",
+      "Requirements": [],
+      "Bonuses": {
+       "Global": [],
+       "Component": [
+        {
+         "Stat": {
+          "StatsType": "MelvorBase:MiningAction",
+          "Name": "StoneItemChance"
+         },
+         "FromContext": null,
+         "Value": 0.05,
+         "Condition": null,
+         "LocalContext": {
+          "Component": {
+           "Entity": "MelvorBase:Mining",
+           "Component": "Action"
+          },
+          "Category": null,
+          "Recipe": null,
+          "Item": null
+         },
+         "Scaling": null
+        }
+       ],
+       "CombatEffect": []
+      },
+      "CanEquipQuantity": false,
+      "ConsumesOn": null
+     }
+    },
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": true,
+      "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "EssenceImbuedPickaxeDamaged",
+    "DisplayName": {
+     "Singular": "Essence Imbued Pickaxe (Damaged)",
+     "Plural": "Essence Imbued Pickaxe (Damaged)"
+    },
+    "Description": "Maybe you should repair this in Smithing.",
+    "Icon": "res://Assets/Items/EssenceImbuedPickaxeDamaged.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 1
+    },
+    "Capabilities": {
+     "MelvorBase:Toolbelt": {
+      "FitsInSlot": "MelvorBase:MiningTool",
+      "Requirements": [],
+      "Bonuses": {
+       "Global": [],
+       "Component": [
+        {
+         "Stat": {
+          "StatsType": "MelvorBase:MiningAction",
+          "Name": "EssenceItemChance"
+         },
+         "FromContext": null,
+         "Value": 0.025,
+         "Condition": null,
+         "LocalContext": {
+          "Component": {
+           "Entity": "MelvorBase:Mining",
+           "Component": "Action"
+          },
+          "Category": null,
+          "Recipe": null,
+          "Item": null
+         },
+         "Scaling": null
+        }
+       ],
+       "CombatEffect": []
+      },
+      "CanEquipQuantity": false,
+      "ConsumesOn": null
+     }
+    },
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Mining",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "EssenceImbuedPickaxe",
+    "DisplayName": {
+     "Singular": "Essence Imbued Pickaxe",
+     "Plural": "Essence Imbued Pickaxe"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/EssenceImbuedPickaxe.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 240417
+    },
+    "Capabilities": {
+     "MelvorBase:Toolbelt": {
+      "FitsInSlot": "MelvorBase:MiningTool",
+      "Requirements": [],
+      "Bonuses": {
+       "Global": [],
+       "Component": [
+        {
+         "Stat": {
+          "StatsType": "MelvorBase:MiningAction",
+          "Name": "EssenceItemChance"
+         },
+         "FromContext": null,
+         "Value": 0.05,
+         "Condition": null,
+         "LocalContext": {
+          "Component": {
+           "Entity": "MelvorBase:Mining",
+           "Component": "Action"
+          },
+          "Category": null,
+          "Recipe": null,
+          "Item": null
+         },
+         "Scaling": null
+        }
+       ],
+       "CombatEffect": []
+      },
+      "CanEquipQuantity": false,
+      "ConsumesOn": null
+     }
+    },
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": true,
+      "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   }
+  ],
+  "ArtisanRecipe": [
+   {
+    "Id": "StonersPickaxe",
+    "DisplayName": "Stoners Pickaxe",
+    "Category": "MelvorBase:SpecialUnique",
+    "Subcategory": "MelvorBase:SmithingMiningTools",
+    "GoalCategories": [],
+    "BaseExperience": 2500,
+    "BaseInterval": 2000,
+    "Ingredients": {
+     "Items": [
+      {
+       "Item": "MelvorBase:StonersPickaxeDamaged",
+       "Quantity": 1
+      },
+      {
+       "Item": "MelvorBase:Stone",
+       "Quantity": 100
+      },
+      {
+       "Item": "MelvorBase:AdamantiteBar",
+       "Quantity": 50
+      }
+     ],
+     "Currencies": []
+    },
+    "Steps": 10,
+    "Requirements": [
+     {
+      "Type": "MelvorBase:Level",
+      "Data": {
+       "Component": {
+        "Entity": "MelvorBase:Smithing",
+        "Component": "Experience"
+       },
+       "Level": 60,
+       "IsOr": false
+      }
+     }
+    ],
+    "DisplayRequirements": null,
+    "ShowInMilestones": true,
+    "Products": [
+     {
+      "Item": "MelvorBase:StonersPickaxe",
+      "Quantity": 1,
+      "Chance": 1
+     }
+    ],
+    "Icon": "res://Assets/Items/StonersPickaxe.png"
+   },
+   {
+    "Id": "EssenceImbuedPickaxe",
+    "DisplayName": "Essence Imbued Pickaxe",
+    "Category": "MelvorBase:SpecialUnique",
+    "Subcategory": "MelvorBase:SmithingMiningTools",
+    "GoalCategories": [],
+    "BaseExperience": 10000,
+    "BaseInterval": 2000,
+    "Ingredients": {
+     "Items": [
+      {
+       "Item": "MelvorBase:EssenceImbuedPickaxeDamaged",
+       "Quantity": 1
+      },
+      {
+       "Item": "MelvorBase:MystifyWand",
+       "Quantity": 1
+      },
+      {
+       "Item": "MelvorBase:PureEssence",
+       "Quantity": 500
+      },
+      {
+       "Item": "MelvorBase:DawnsteelBar",
+       "Quantity": 100
+      }
+     ],
+     "Currencies": []
+    },
+    "Steps": 20,
+    "Requirements": [
+     {
+      "Type": "MelvorBase:Level",
+      "Data": {
+       "Component": {
+        "Entity": "MelvorBase:Smithing",
+        "Component": "Experience"
+       },
+       "Level": 85,
+       "IsOr": false
+      }
+     }
+    ],
+    "DisplayRequirements": null,
+    "ShowInMilestones": true,
+    "Products": [
+     {
+      "Item": "MelvorBase:EssenceImbuedPickaxe",
+      "Quantity": 1,
+      "Chance": 1
+     }
+    ],
+    "Icon": "res://Assets/Items/EssenceImbuedPickaxe.png"
+   }
+  ]
+ },
+ "EntityConfig": {
+  "MelvorBase:Smithing": {
+   "Recipes": [
+    {
+     "Priority": 9900000,
+     "Id": "MelvorBase:RuniteBar"
+    },
+    {
+     "Priority": 14700000,
+     "Id": "MelvorBase:StonersPickaxe"
+    },
+    {
+     "Priority": 14800000,
+     "Id": "MelvorBase:EssenceImbuedPickaxe"
+    },
+    {
+     "Priority": 14900000,
+     "Id": "MelvorBase:InfernalPickaxe"
+    },
+    {
+     "Priority": 14850000,
+     "Id": "MelvorBase:GemstonePickaxe"
+    }
+   ]
+  },
+  "MelvorBase:CompletionLog": {
+   "ItemCompletionOrder": [
+    {
+     "Id": "MelvorBase:Stone",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:Coal",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:Geode",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:StonersPickaxeDamaged",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:EssenceImbuedPickaxeDamaged",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:InfernalPickaxeDamaged",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:ScorchedGeode",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:GemstonePickaxeDamaged",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:StonersPickaxe",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:EssenceImbuedPickaxe",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:InfernalPickaxe",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:GemstonePickaxe",
+     "Priority": 0
+    },
+    {
+     "Id": "MelvorBase:SleepStone",
+     "Priority": 0
+    }
+   ]
+  }
+ }
+}
