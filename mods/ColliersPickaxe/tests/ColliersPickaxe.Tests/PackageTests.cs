@@ -22,7 +22,8 @@ public class PackageTests
         foreach (string id in new[] { Package.Damaged, Package.Repaired })
         {
             JsonNode item = Find(items, id)!;
-            Assert.StartsWith("Colliers Pickaxe", (string)item["DisplayName"]!["Singular"]!);
+            Assert.StartsWith("Collier's Pickaxe", (string)item["DisplayName"]!["Singular"]!);
+            Assert.Equal(item["DisplayName"]!["Singular"]!.ToString(), item["DisplayName"]!["Plural"]!.ToString());
             JsonNode toolbelt = item["Capabilities"]!["MelvorBase:Toolbelt"]!;
             Assert.Equal(Id("MiningTool"), (string)toolbelt["FitsInSlot"]!);
             Assert.Empty(toolbelt["Bonuses"]!["Component"]!.AsArray());
@@ -40,6 +41,7 @@ public class PackageTests
     {
         JsonNode p = Added();
         JsonNode recipe = Find(List(p, "ArtisanRecipe"), Package.Repaired)!;
+        Assert.Equal("Collier's Pickaxe", (string)recipe["DisplayName"]!);
         Assert.Equal(72, (int)recipe["Requirements"]![0]!["Data"]!["Level"]!);
         Assert.Equal("MelvorBase:SmithingMiningTools", (string)recipe["Subcategory"]!);
         Assert.Equal(Id(Package.Repaired), (string)recipe["Products"]![0]!["Item"]!);

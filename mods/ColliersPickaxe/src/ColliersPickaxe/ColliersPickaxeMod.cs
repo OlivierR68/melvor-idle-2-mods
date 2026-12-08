@@ -18,7 +18,7 @@ using FileAccess = Godot.FileAccess;
 namespace ColliersPickaxe;
 
 /// <summary>
-/// The Colliers Pickaxe: a Mining tool that gives Coal each time a rock breaks, found damaged in Geodes and repaired
+/// The Collier's Pickaxe: a Mining tool that gives Coal each time a rock breaks, found damaged in Geodes and repaired
 /// in Smithing. The mod loader cannot add items, but the game loads its base data from
 /// user://local_data/MelvorBase.json instead of its own when the debug setting LoadLocalDataPackages is on: at each
 /// start the mod writes there the game's own package with the pickaxe added (Package.cs), and deletes it when the game

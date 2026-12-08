@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 namespace ColliersPickaxe;
 
 /// <summary>
-/// Adds the Colliers Pickaxe to the game's base data package (MelvorBase.json): the damaged and repaired items, cloned
+/// Adds the Collier's Pickaxe to the game's base data package (MelvorBase.json): the damaged and repaired items, cloned
 /// from the Stoner's Pickaxe ones, the Smithing recipe that repairs it and its place in the Geode's drop table. The
 /// game then registers them itself, before a save is read. Only JSON: the tests run without the game.
 /// </summary>
@@ -36,9 +36,9 @@ public static class Package
         if (items.Any(i => (string?)i?["Id"] == Damaged)) return package;
         JsonArray recipes = Array(package["Objects"]!, "ArtisanRecipe");
 
-        items.Add(Item(Find(items, "StonersPickaxeDamaged"), Damaged, "Colliers Pickaxe (Damaged)",
+        items.Add(Item(Find(items, "StonersPickaxeDamaged"), Damaged, "Collier's Pickaxe (Damaged)",
             $"Gives {DamagedCoal} Coal each time a rock breaks. Maybe you should repair this in Smithing."));
-        JsonObject repaired = Item(Find(items, "StonersPickaxe"), Repaired, "Colliers Pickaxe",
+        JsonObject repaired = Item(Find(items, "StonersPickaxe"), Repaired, "Collier's Pickaxe",
             $"Gives {RepairedCoal} Coal each time a rock breaks.");
         repaired["SellsFor"]!["Quantity"] = 75000;
         items.Add(repaired);
@@ -78,7 +78,7 @@ public static class Package
     {
         JsonObject recipe = stoners.DeepClone().AsObject();
         recipe["Id"] = Repaired;
-        recipe["DisplayName"] = "Colliers Pickaxe";
+        recipe["DisplayName"] = "Collier's Pickaxe";
         recipe["BaseExperience"] = 5000;
         recipe["Steps"] = 15;
         recipe["Ingredients"]!["Items"] = new JsonArray(Ingredients

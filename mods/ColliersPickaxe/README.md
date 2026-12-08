@@ -1,7 +1,7 @@
-# Colliers Pickaxe for Melvor Idle 2
+# Collier's Pickaxe for Melvor Idle 2
 
 A [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) mod for Melvor Idle 2 that adds a new
-Mining tool, the Colliers Pickaxe. It works like the game's other special pickaxes (Stoner's, Essence Imbued,
+Mining tool, the Collier's Pickaxe. It works like the game's other special pickaxes (Stoner's, Essence Imbued,
 Gemstone, Infernal): you find it damaged and repair it in Smithing.
 
 Tested with loader 0.3.0 and game v0.11.8.
@@ -10,8 +10,8 @@ Tested with loader 0.3.0 and game v0.11.8.
 
 | Item | Effect |
 | --- | --- |
-| Colliers Pickaxe (Damaged) | +1 Coal each time a rock breaks |
-| Colliers Pickaxe | +2 Coal each time a rock breaks |
+| Collier's Pickaxe (Damaged) | +1 Coal each time a rock breaks |
+| Collier's Pickaxe | +2 Coal each time a rock breaks |
 
 Put it in the toolbelt's Mining Tool slot. The coal comes when a rock breaks (or shatters), not on every hit.
 
@@ -19,7 +19,7 @@ Put it in the toolbelt's Mining Tool slot. The coal comes when a rock breaks (or
   (0.85%) and the Stoner's Pickaxe (2.12%), just below the Gold Nugget (1.06%). Geodes come from Mining, from the Stone Mason in
   Thieving and from some enemies.
 - **Repairing it.** Smithing level 72, Special / Unique → Mining Tools, right after the Stoner's Pickaxe:
-  1 Colliers Pickaxe (Damaged) + 1,000 Coal + 100 Runite Bars + 200 Yew Logs, for 5,000 Smithing XP.
+  1 Collier's Pickaxe (Damaged) + 1,000 Coal + 100 Runite Bars + 200 Yew Logs, for 5,000 Smithing XP.
 - The game's own windows show it like any other item: the Geode's drop table, the bank, the completion log and the
   Smithing list.
 
@@ -33,7 +33,7 @@ Put it in the toolbelt's Mining Tool slot. The coal comes when a rock breaks (or
 
 ## Removing the mod
 
-Your save keeps items by their id. Without the mod, the game does not know the Colliers Pickaxe: it skips it when it
+Your save keeps items by their id. Without the mod, the game does not know the Collier's Pickaxe: it skips it when it
 loads the save, and **both pickaxes are gone after the next save**. Sell them or keep the mod if you want them.
 
 To remove it, close the game, then delete `mods\ColliersPickaxe\`. The mod deletes its data file each time the game
