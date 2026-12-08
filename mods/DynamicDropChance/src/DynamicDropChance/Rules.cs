@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace DynamicDropChance;
 
@@ -32,19 +33,60 @@ public static class Rules
     static bool Raises(double chance, bool found, double threshold, bool firstDropOnly) =>
         chance > 0 && chance <= threshold && !(firstDropOnly && found);
 
+    /// <summary>The most a table's weights may add up to: the game adds them up in an int.</summary>
+    public const int MaxTotalWeight = int.MaxValue / 64;
+
     /// <summary>
-    /// The weight of one drop in its table. A drop whose chance per kill (<paramref name="baseDropChance"/>: the
-    /// table's chance times the drop's share of the table) is at or below <paramref name="threshold"/> gets its weight
-    /// multiplied by <see cref="Multiplier"/>. With <paramref name="firstDropOnly"/>, a drop already found keeps its
-    /// weight.
+    /// The weights of a drop table rolled with <paramref name="tableChance"/>. A drop whose chance per try (the
+    /// table's chance times its share of the table) is at or below <paramref name="threshold"/> gets its weight
+    /// multiplied by <see cref="Multiplier"/>; with <paramref name="firstDropOnly"/>, a drop already found keeps its
+    /// weight. The table's chance stays the same, so a raised drop takes its share from the others: the common drops
+    /// give it up, but a rare drop never ends up below the game's chance. A rare drop raised less than the others is
+    /// raised as much as it takes to keep its chance (in a table of rare drops only, nothing can move). The weights are
+    /// scaled up (up to ×1000) so the shares stay exact in whole numbers.
     /// </summary>
-    public static int DropWeight(int baseWeight, double baseDropChance, double kills, bool found,
+    public static int[] TableWeights(int[] weights, double tableChance, double tries, bool[] found,
         double threshold, double maxMultiplier, double customMultiplier, bool firstDropOnly)
     {
-        if (baseWeight <= 0 || !Raises(baseDropChance, found, threshold, firstDropOnly)) return baseWeight;
-        double weight = Math.Floor(baseWeight * Multiplier(baseDropChance, kills, maxMultiplier, customMultiplier));
-        // The game adds the weights of a table up in an int.
-        return (int)Math.Min(Math.Max(weight, baseWeight), Math.Max(baseWeight, int.MaxValue / 64));
+        double total = 0;
+        foreach (int w in weights) total += Math.Max(0, w);
+        if (total <= 0) return (int[])weights.Clone();
+
+        // Each rare drop's multiplier; 0 for the drops left as they are (the common ones).
+        var multipliers = new double[weights.Length];
+        double common = 0;
+        for (int i = 0; i < weights.Length; i++)
+        {
+            double chance = tableChance * weights[i] / total;
+            if (weights[i] > 0 && Raises(chance, found[i], threshold, firstDropOnly))
+                multipliers[i] = Multiplier(chance, tries, maxMultiplier, customMultiplier);
+            else common += Math.Max(0, weights[i]);
+        }
+
+        // The table's growth: the common weight and the most raised drops (each at its multiplier), while a drop's
+        // multiplier is above the growth so far. The other rare drops grow with the table, keeping their chance.
+        double grown = common, before = common;
+        foreach (int i in Enumerable.Range(0, weights.Length).Where(i => multipliers[i] > 0).OrderByDescending(i => multipliers[i]))
+        {
+            if (before > 0 && multipliers[i] <= grown / before) break;
+            grown += weights[i] * multipliers[i];
+            before += weights[i];
+        }
+        double growth = before > 0 ? grown / before : 1;
+
+        var factors = multipliers.Select(m => m > 0 ? Math.Max(m, growth) : 1).ToArray();
+        if (factors.All(f => f == factors[0])) return (int[])weights.Clone();   // nothing moves
+
+        double newTotal = 0;
+        for (int i = 0; i < weights.Length; i++) newTotal += Math.Max(0, weights[i]) * factors[i];
+        double scale = Math.Clamp(Math.Floor(MaxTotalWeight / newTotal), 1, 1000);
+        if (newTotal > MaxTotalWeight) scale = MaxTotalWeight / newTotal;
+        var result = new int[weights.Length];
+        for (int i = 0; i < weights.Length; i++)
+            result[i] = weights[i] <= 0 ? weights[i]
+                : multipliers[i] > 0 ? (int)Math.Max(1, Math.Ceiling(weights[i] * factors[i] * scale))   // never below its chance
+                : (int)Math.Max(1, Math.Floor(weights[i] * scale));
+        return result;
     }
 
     /// <summary>

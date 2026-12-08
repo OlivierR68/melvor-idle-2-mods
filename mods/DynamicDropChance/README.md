@@ -15,6 +15,10 @@ Tested with loader 0.3.0 and game v0.11.8.
   drop table multiplied by *kills × its chance*, rounded up. Example: a 1 in 1,000 drop becomes twice as likely
   after 1,000 kills and three times as likely after 2,000, up to a maximum of ×5. By default this applies only until
   the item is found for the first time. After that, the drop goes back to its usual chance.
+  The table's own chance does not change, so a raised drop takes its share from the others: the common drops give it
+  up, but a rare drop never ends up below the game's chance. A rare drop raised less than the others in its table is
+  raised just enough to keep its chance. In a table of rare drops only (a pickpocket's rare drops), raising one could
+  only lower another, so with "Raise only drops not found yet" off and every drop due, nothing there moves.
 - **Dungeon rewards.** The same rule applies to dungeon reward tables (Wurm Hunt, Shiftsand Ruins, Glowsquid Caverns),
   counted in completions.
 - **Skilling drops.** The same rule applies to the skills' rare extra items, counted in that skill's tries. A drop
@@ -91,9 +95,11 @@ dotnet test tests/DynamicDropChance.Tests
   - Pets get likelier with the skill's XP (on by default)
   - Pet multiplier (default 1)
 - **Right:** every drop whose chance is raised now, as the game's chance and the current one in percent
-  ("Redwood Tree Seed: 0.08% → 0.80%"). Hover a drop to see where it comes from and the count behind it
+  ("Redwood Tree Seed: 0.08% → 0.80%"), with the small icon of its skill (combat for enemies and dungeons, the bank
+  for opened containers). Hover a drop to see where it comes from and the count behind it
   (kills, completions, catches, times opened...).
-  Below it are the skill pets you have not found yet, with their chance per XP. The skills' Master Pets are left out
+  Below it are the skill pets you have not found yet, with their skill's icon and their chance per XP gained in
+  percent; hover one for its skill and XP. The skills' Master Pets are left out
   for now: the game has no artwork or bonus for them yet, so their chance stays as the game has it.
 
 The settings are kept in `mods\DynamicDropChance\dynamicdropchance.json`. The skill switches are its `Skills` list:

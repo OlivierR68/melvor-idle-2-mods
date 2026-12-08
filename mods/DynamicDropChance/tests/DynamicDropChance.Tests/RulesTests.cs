@@ -1,45 +1,82 @@
+using System;
+using System.Linq;
 using DynamicDropChance;
 using Xunit;
 
 public class RulesTests
 {
     // The original mod's defaults: first drop only, 1% threshold, x5 at most, no custom multiplier.
-    static int Weight(int weight, double chance, double kills, bool found = false, double max = 5, double custom = 1, bool firstOnly = true) =>
-        Rules.DropWeight(weight, chance, kills, found, 0.01, max, custom, firstOnly);
+    static int[] Weights(int[] weights, double tableChance, double tries, bool[]? found = null, double max = 5, double custom = 1, bool firstOnly = true) =>
+        Rules.TableWeights(weights, tableChance, tries, found ?? new bool[weights.Length], 0.01, max, custom, firstOnly);
+
+    static double[] Chances(int[] weights, double tableChance) => weights.Select(w => tableChance * w / weights.Sum(x => (double)x)).ToArray();
+
+    // A rare drop with this chance next to a common one: how many times likelier it gets.
+    static double Raise(double chance, double tries, bool found = false, double max = 5, double custom = 1, bool firstOnly = true)
+    {
+        int rare = (int)Math.Round(chance * 1_000_000);
+        int[] before = { rare, 1_000_000 - rare }, after = Weights(before, 1, tries, new[] { found, false }, max, custom, firstOnly);
+        return Chances(after, 1)[0] / Chances(before, 1)[0] * (Chances(before, 1)[1] / Chances(after, 1)[1]);
+    }
 
     [Fact]
-    public void A_common_drop_keeps_its_weight() => Assert.Equal(10, Weight(10, 0.2, 10_000));
+    public void A_table_of_common_drops_keeps_its_weights() => Assert.Equal(new[] { 10, 40 }, Weights(new[] { 10, 40 }, 1, 10_000));
 
     [Fact]
     public void A_rare_drop_is_raised_by_kills_times_its_chance()
     {
-        Assert.Equal(1, Weight(1, 0.001, 0));       // no kills: as the game has it
-        Assert.Equal(1, Weight(1, 0.001, 1000));    // once due
-        Assert.Equal(2, Weight(1, 0.001, 1001));    // past it: twice
-        Assert.Equal(3, Weight(1, 0.001, 2500));
+        Assert.Equal(1, Raise(0.001, 0), 6);       // no kills: as the game has it
+        Assert.Equal(1, Raise(0.001, 1000), 6);    // once due
+        Assert.Equal(2, Raise(0.001, 1001), 6);    // past it: twice
+        Assert.Equal(3, Raise(0.001, 2500), 6);
     }
 
     [Fact]
     public void The_raise_stops_at_the_maximum_then_takes_the_custom_multiplier()
     {
-        Assert.Equal(5, Weight(1, 0.001, 1_000_000));
-        Assert.Equal(10, Weight(1, 0.001, 1_000_000, custom: 2));
-        Assert.Equal(20, Weight(1, 0.001, 1_000_000, max: 20));
+        Assert.Equal(5, Raise(0.001, 1_000_000), 6);
+        Assert.Equal(10, Raise(0.001, 1_000_000, custom: 2), 6);
+        Assert.Equal(20, Raise(0.001, 1_000_000, max: 20), 6);
     }
 
     [Fact]
     public void A_found_drop_goes_back_unless_every_drop_is_raised()
     {
-        Assert.Equal(1, Weight(1, 0.001, 3000, found: true));
-        Assert.Equal(3, Weight(1, 0.001, 3000, found: true, firstOnly: false));
+        Assert.Equal(1, Raise(0.001, 3000, found: true), 6);
+        Assert.Equal(3, Raise(0.001, 3000, found: true, firstOnly: false), 6);
     }
 
     [Fact]
-    public void A_weight_never_goes_down_nor_overflows()
+    public void A_rare_drop_never_ends_up_below_its_chance_when_others_are_raised()
     {
-        Assert.Equal(0, Weight(0, 0, 10_000));
-        Assert.True(Weight(int.MaxValue / 128, 0.001, 1_000_000, custom: 1000) >= int.MaxValue / 128);
-        Assert.True(Weight(int.MaxValue / 128, 0.001, 1_000_000, custom: 1000) <= int.MaxValue / 64);
+        // Palace Citizen's rare drops (1% per pickpocket) with a common drop next to them: the diamond ring and amulet
+        // are due many times, the Fancy Top once.
+        int[] table = { 540, 455, 5, 9000 };
+        int[] after = Weights(table, 0.1, 10_000, max: 100, firstOnly: false);
+        double[] was = Chances(table, 0.1), now = Chances(after, 0.1);
+        for (int i = 0; i < 3; i++) Assert.True(now[i] >= was[i], $"drop {i}: {now[i]} < {was[i]}");
+        Assert.True(now[0] > 5 * was[0]);        // the ring is raised
+        Assert.True(now[3] < was[3]);            // the common drop gives up the share
+    }
+
+    [Fact]
+    public void A_table_of_rare_drops_only_cannot_move()
+    {
+        // The same rare drops without a common one (the real rare table): raising one would lower the others.
+        int[] table = { 540, 455, 5 };
+        Assert.Equal(table, Weights(table, 0.01, 10_000, max: 100, firstOnly: false));
+        // While the ring and amulet are found (first drop only), the Fancy Top takes from them.
+        int[] after = Weights(table, 0.01, 1_000_000, new[] { true, true, false });
+        Assert.Equal(5, (double)after[2] / after[0] / (5.0 / 540), 3);   // five times its odds against the ring
+    }
+
+    [Fact]
+    public void Weights_never_overflow()
+    {
+        Assert.Equal(new[] { 0, 10 }, Weights(new[] { 0, 10 }, 1, 10_000));
+        int[] after = Weights(new[] { 1, int.MaxValue / 128 }, 1, 1e12, custom: 1000);
+        Assert.True(after.Sum(x => (long)x) <= Rules.MaxTotalWeight);
+        Assert.True(after[0] > 1);
     }
 
     // A skilling drop rolled on its own, with the same defaults.
@@ -67,7 +104,7 @@ public class RulesTests
     public void A_skilling_drop_and_a_table_drop_get_the_same_multiplier()
     {
         foreach (double tries in new[] { 0.0, 500, 1001, 2600, 1e7 })
-            Assert.Equal(Weight(1000, 0.001, tries) / 1000.0, Chance(0.001, tries) / 0.001, 9);
+            Assert.Equal(Raise(0.001, tries), Chance(0.001, tries) / 0.001, 6);
     }
 
     [Fact]
@@ -113,9 +150,11 @@ public class RulesTests
     public void A_heist_completion_drop_is_raised_by_heists_completed()
     {
         // Palace Vault: Aphiros Medallion is 1 in 1,001 per completion, 25 stages.
-        double chance = 1 / 1001.0;
-        Assert.Equal(1, Weight(1, chance, Rules.HeistsCompleted(25 * 1001, 25)));
-        Assert.Equal(2, Weight(1, chance, Rules.HeistsCompleted(25 * 1002, 25)));
+        int[] table = { 995, 5, 1 };
+        double Odds(int[] w) => (double)w[2] / w[0];   // the medallion against the amulet
+        // Not due yet: the Winged Boots are raised, the medallion keeps its chance.
+        Assert.Equal(Chances(table, 1)[2], Chances(Weights(table, 1, Rules.HeistsCompleted(25 * 1001, 25)), 1)[2], 6);
+        Assert.Equal(2 * Odds(table), Odds(Weights(table, 1, Rules.HeistsCompleted(25 * 1002, 25))), 6);
     }
 
     [Fact]

@@ -14,7 +14,7 @@ public partial class DynamicDropChanceMod
     static readonly Color Gold = new(0.9f, 0.75f, 0.35f), Dim = new(0.65f, 0.65f, 0.65f);
 
     CanvasLayer? _layer;
-    ItemList? _drops, _petList;
+    VBoxContainer? _drops, _petList;
     Label? _dropsTitle;
 
     void Toggle()
@@ -129,36 +129,56 @@ public partial class DynamicDropChanceMod
         var right = new VBoxContainer { CustomMinimumSize = new Vector2(520, 0) };
         _dropsTitle = new Label { Modulate = Gold };
         right.AddChild(_dropsTitle);
-        _drops = new ItemList { CustomMinimumSize = new Vector2(520, 260) };
-        right.AddChild(_drops);
+        right.AddChild(List(260, out _drops));
         right.AddChild(new Label { Text = "Skill pets not found yet", Modulate = Gold });
-        _petList = new ItemList { CustomMinimumSize = new Vector2(520, 200) };
-        right.AddChild(_petList);
+        right.AddChild(List(200, out _petList));
         return right;
     }
+
+    static Control List(float height, out VBoxContainer rows)
+    {
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(520, height), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        rows = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        scroll.AddChild(rows);
+        return scroll;
+    }
+
+    /// <summary>A line of a list: the skill's small icon, the item's or pet's icon, the text; the rest in its tooltip.</summary>
+    static void AddRow(VBoxContainer rows, Texture2D? skill, Texture2D? icon, string text, string tooltip)
+    {
+        var row = new HBoxContainer { TooltipText = tooltip, MouseFilter = Control.MouseFilterEnum.Stop };
+        row.AddChild(Icon(skill, 20));
+        row.AddChild(Icon(icon, 32));
+        row.AddChild(new Label { Text = text, ClipText = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Pass });
+        rows.AddChild(row);
+    }
+
+    static TextureRect Icon(Texture2D? texture, int size) => new()
+    {
+        Texture = texture, CustomMinimumSize = new Vector2(size, size), SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        MouseFilter = Control.MouseFilterEnum.Pass,
+    };
 
     void FillLists()
     {
         if (_drops == null || _petList == null || _dropsTitle == null) return;
-        _drops.Clear();
-        _petList.Clear();
+        foreach (Node row in _drops.GetChildren()) row.QueueFree();
+        foreach (Node row in _petList.GetChildren()) row.QueueFree();
         var raised = Sources.SelectMany(Boosts.Changed)
             .OrderBy(r => r.BaseChance).ToList();
         _dropsTitle.Text = $"Drops with a raised chance ({raised.Count})";
         foreach (Raised r in raised)
-        {
-            int i = _drops.AddItem($"{Name(r.Item)}: {Rules.Percent(r.BaseChance)} → {Rules.Percent(r.Chance)}", r.Item.Icon);
-            _drops.SetItemTooltip(i, $"From {r.Source.Name} ({r.Source.Count():N0} {r.Source.Unit})");
-        }
-        foreach (var (pet, trigger, skill, active) in _pets.OrderBy(p => p.Skill))
+            AddRow(_drops, _groupIcons.GetValueOrDefault(r.Source.Group), r.Item.Icon,
+                $"{Name(r.Item)}: {Rules.Percent(r.BaseChance)} → {Rules.Percent(r.Chance)}",
+                $"From {r.Source.Name} ({r.Source.Count():N0} {r.Source.Unit})");
+        foreach (var (pet, trigger, skill, icon, active) in _pets.OrderBy(p => p.Skill))
         {
             if (active is { IsUnlocked: true }) continue;
-            double b = Boosts.BaseScale(trigger);
-            _petList.AddItem($"{pet.DisplayName.Text} ({skill}): 1 in {b:N0} XP → 1 in {trigger.ScaleFactor:N0} XP" +
-                $" ({trigger.Component.Xp:N0} XP)", pet.Icon);
+            AddRow(_petList, icon, pet.Icon,
+                $"{pet.DisplayName.Text}: {Rules.Percent(1 / Boosts.BaseScale(trigger))} → {Rules.Percent(1 / trigger.ScaleFactor)}",
+                $"{skill}: chance per XP gained ({trigger.Component.Xp:N0} XP)");
         }
-        _petList.SetFixedIconSize(new Vector2I(32, 32));
-        _drops.SetFixedIconSize(new Vector2I(32, 32));
     }
 
     // ---------------------------------------------------------------- messages

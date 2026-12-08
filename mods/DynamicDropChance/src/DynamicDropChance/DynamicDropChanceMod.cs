@@ -35,8 +35,10 @@ public partial class DynamicDropChanceMod : IMod
     /// <summary>The skilling sources by their group (a skill's name), and the containers by their item.</summary>
     readonly Dictionary<string, List<Source>> _skills = new();
     readonly Dictionary<Item, Source> _containers = new();
-    /// <summary>The skill pets still to find, with their skill's name.</summary>
-    readonly List<(Pet Pet, ChancePerExperienceTrigger Trigger, string Skill, ActivePet? Active)> _pets = new();
+    /// <summary>The skill pets still to find, with their skill's name and icon.</summary>
+    readonly List<(Pet Pet, ChancePerExperienceTrigger Trigger, string Skill, Texture2D? Icon, ActivePet? Active)> _pets = new();
+    /// <summary>The icon of each source group (a skill, combat, the bank for containers), shown next to its drops.</summary>
+    readonly Dictionary<string, Texture2D?> _groupIcons = new();
     int _frame;
 
     // Filled by the game's thread, shown by Frame.
@@ -68,7 +70,7 @@ public partial class DynamicDropChanceMod : IMod
         if (now is not { IsSaveLoaded: true }) now = null;
         if (ReferenceEquals(now, _game)) return;
         _game = now;
-        _enemies.Clear(); _dungeons.Clear(); _skills.Clear(); _containers.Clear(); _pets.Clear();
+        _enemies.Clear(); _dungeons.Clear(); _skills.Clear(); _containers.Clear(); _pets.Clear(); _groupIcons.Clear();
         lock (_lock) _messages.Clear();
         if (now == null) { CloseWindow(); return; }
         try { Attach(now); }
@@ -96,11 +98,20 @@ public partial class DynamicDropChanceMod : IMod
         var active = new Dictionary<Pet, ActivePet>();
         foreach (var entity in game.PetEntities)
             foreach (var (pet, state) in entity.Pets.ActivePets) active.TryAdd(pet, state);
-        var skills = new Dictionary<ExperienceComponent, string>();
-        foreach (var skill in game.LeveledEntities) skills.TryAdd(skill.Experience, skill.DisplayName.Text);
+        var skills = new Dictionary<ExperienceComponent, (string Name, Texture2D? Icon)>();
+        foreach (var skill in game.LeveledEntities) skills.TryAdd(skill.Experience, (skill.DisplayName.Text, (skill as GameEntity)?.Icon));
         foreach (Pet pet in game.Data.GetDataRegistryOutput<Pet>().GetAllObjects())
             if (pet.Trigger is ChancePerExperienceTrigger trigger && !Rules.IsMasterPet(pet.LocalId))
-                _pets.Add((pet, trigger, skills.GetValueOrDefault(trigger.Component, ""), active.GetValueOrDefault(pet)));
+            {
+                var (skill, icon) = skills.GetValueOrDefault(trigger.Component, ("", null));
+                _pets.Add((pet, trigger, skill, icon, active.GetValueOrDefault(pet)));
+            }
+
+        _groupIcons[Settings.Combat] = _groupIcons[Settings.Dungeon] = combat.Icon;
+        _groupIcons[Settings.Opening] = _bank?.Icon;
+        foreach (string group in Settings.SkillGroups)
+            if (group != Settings.Opening && game.Entities.TryGetObjectById("MelvorBase:" + group, out GameEntity? e))
+                _groupIcons[group] = e.Icon;
 
         AttachSkills(game);
         AttachContainers(game);

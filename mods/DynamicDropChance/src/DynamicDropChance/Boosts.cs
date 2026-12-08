@@ -108,23 +108,23 @@ public static class Boosts
 
             int baseTotal = weights.Sum(), total = 0;
             var before = new double[drops.Count];
+            for (int i = 0; i < drops.Count; i++) before[i] = oldTotal > 0 ? oldChance * drops[i].Weight / oldTotal : 0;
+            int[] raised = enabled
+                ? Rules.TableWeights(weights, baseChance, count, drops.Select(d => found(d.Item)).ToArray(),
+                    s.Threshold, s.MaxMultiplier, s.CustomMultiplier, s.FirstDropOnly)
+                : weights;
             for (int i = 0; i < drops.Count; i++)
             {
-                before[i] = oldTotal > 0 ? oldChance * drops[i].Weight / oldTotal : 0;
-                int weight = enabled && baseTotal > 0
-                    ? Rules.DropWeight(weights[i], baseChance * weights[i] / baseTotal, count, found(drops[i].Item),
-                        s.Threshold, s.MaxMultiplier, s.CustomMultiplier, s.FirstDropOnly)
-                    : weights[i];
-                if (weight != drops[i].Weight) s_setWeight.Invoke(drops[i], new object[] { weight });
-                total += weight;
+                if (raised[i] != drops[i].Weight) s_setWeight.Invoke(drops[i], new object[] { raised[i] });
+                total += raised[i];
             }
             if (total != table.Drops.TotalWeight) s_setTotal.Invoke(table.Drops, new object[] { total });
 
             for (int i = 0; i < drops.Count; i++)
             {
                 double now = total > 0 ? chance * drops[i].Weight / total : 0;
-                if (weights[i] != drops[i].Weight && now > before[i] * 1.000001)
-                    up.Add(new Raised(source, drops[i].Item, baseTotal > 0 ? baseChance * weights[i] / baseTotal : 0, now));
+                double was = baseTotal > 0 ? baseChance * weights[i] / baseTotal : 0;
+                if (now > before[i] * Noticeably && now > was * Noticeably) up.Add(new Raised(source, drops[i].Item, was, now));
             }
         }
 
@@ -144,7 +144,13 @@ public static class Boosts
         return up;
     }
 
-    /// <summary>The source's drops whose chance differs from the game's, as they are now.</summary>
+    /// <summary>
+    /// A chance counts as raised past this ratio: a rare drop kept at its chance by a whole-number weight can end up a
+    /// hair above it, and the common drops of a table go down.
+    /// </summary>
+    const double Noticeably = 1.001;
+
+    /// <summary>The source's drops whose chance is raised above the game's, as they are now.</summary>
     public static IEnumerable<Raised> Changed(Source source)
     {
         foreach (Table table in source.Tables)
@@ -157,11 +163,11 @@ public static class Boosts
                 var drop = table.Drops.Items[i];
                 double was = baseTotal > 0 ? baseChance * weights[i] / baseTotal : 0;
                 double now = total > 0 ? chance * drop.Weight / total : 0;
-                if (Math.Abs(now - was) > 1e-12) yield return new Raised(source, drop.Item, was, now);
+                if (now > was * Noticeably) yield return new Raised(source, drop.Item, was, now);
             }
         }
         foreach (ItemQuantityChance drop in source.Chances)
-            if (s_dropChances.TryGetValue(drop, out StrongBox<double>? b) && Math.Abs(drop.Chance - b.Value) > 1e-12)
+            if (s_dropChances.TryGetValue(drop, out StrongBox<double>? b) && drop.Chance > b.Value * Noticeably)
                 yield return new Raised(source, drop.Item, b.Value, drop.Chance);
     }
 
