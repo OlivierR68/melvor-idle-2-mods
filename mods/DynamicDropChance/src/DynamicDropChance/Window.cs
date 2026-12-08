@@ -152,7 +152,7 @@ public partial class DynamicDropChanceMod
         }
         foreach (var (pet, trigger, skill, active) in _pets.OrderBy(p => p.Skill))
         {
-            if (active is { IsUnlocked: true }) continue;
+            if (active is { IsUnlocked: true } || Rules.IsMasterPet(pet.LocalId)) continue;
             double b = Boosts.BaseScale(trigger);
             _petList.AddItem($"{pet.DisplayName.Text} ({skill}): 1 in {b:N0} XP → 1 in {trigger.ScaleFactor:N0} XP" +
                 $" ({trigger.Component.Xp:N0} XP)", pet.Icon);

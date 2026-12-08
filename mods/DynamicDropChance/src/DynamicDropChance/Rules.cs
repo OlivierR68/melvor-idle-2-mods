@@ -69,6 +69,12 @@ public static class Rules
     }
 
     /// <summary>
+    /// A skill's Master Pet (WoodcuttingMasterPet...): not finished in the game yet (no artwork, no bonus), so the
+    /// window leaves it out of the pets still to find.
+    /// </summary>
+    public static bool IsMasterPet(string localId) => localId.EndsWith("MasterPet", StringComparison.Ordinal);
+
+    /// <summary>
     /// How many times a Heist was completed, from its successful steps: the game keeps no count of completions, and
     /// each success moves the Heist one stage on (two when a stage is skipped), so this is never more than were done.
     /// </summary>

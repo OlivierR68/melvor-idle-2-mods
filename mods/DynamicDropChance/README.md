@@ -93,7 +93,8 @@ dotnet test tests/DynamicDropChance.Tests
 - **Right:** every drop whose chance is raised now, as the game's chance and the current one in percent
   ("Redwood Tree Seed: 0.08% → 0.80%"). Hover a drop to see where it comes from and the count behind it
   (kills, completions, catches, times opened...).
-  Below it are the skill pets you have not found yet, with their chance per XP.
+  Below it are the skill pets you have not found yet, with their chance per XP. The skills' Master Pets are left out
+  of that list for now: the game has no artwork or bonus for them yet (their chance is still raised).
 
 The settings are kept in `mods\DynamicDropChance\dynamicdropchance.json`. The skill switches are its `Skills` list:
 

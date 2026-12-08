@@ -91,6 +91,15 @@ public class RulesTests
     }
 
     [Fact]
+    public void Only_the_master_pets_are_hidden()
+    {
+        Assert.True(Rules.IsMasterPet("CookingMasterPet"));
+        Assert.True(Rules.IsMasterPet("RanchingMasterPet"));
+        Assert.False(Rules.IsMasterPet("Nibbles"));
+        Assert.False(Rules.IsMasterPet("MasterPetFriend"));
+    }
+
+    [Fact]
     public void Heists_completed_are_whole_runs_of_successful_steps()
     {
         Assert.Equal(0, Rules.HeistsCompleted(24, 25));     // not done yet
