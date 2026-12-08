@@ -59,6 +59,13 @@ public static class Rules
     }
 
     /// <summary>
+    /// How many times a Heist was completed, from its successful steps: the game keeps no count of completions, and
+    /// each success moves the Heist one stage on (two when a stage is skipped), so this is never more than were done.
+    /// </summary>
+    public static double HeistsCompleted(double successes, int stages) =>
+        stages <= 0 ? 0 : Math.Floor(Math.Max(0, successes) / stages);
+
+    /// <summary>
     /// A skill pet's scale factor (its chance per XP gained is XP / scale factor). Each time the skill's XP passes the
     /// base scale factor again the chance goes up: XP / base, rounded up, times <paramref name="customMultiplier"/>
     /// (at least 1), so the pet comes at the latest around when twice the expected XP is reached.

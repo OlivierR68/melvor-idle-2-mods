@@ -80,6 +80,25 @@ public class RulesTests
     }
 
     [Fact]
+    public void Heists_completed_are_whole_runs_of_successful_steps()
+    {
+        Assert.Equal(0, Rules.HeistsCompleted(24, 25));     // not done yet
+        Assert.Equal(1, Rules.HeistsCompleted(25, 25));
+        Assert.Equal(3, Rules.HeistsCompleted(99, 25));     // never more than were done
+        Assert.Equal(0, Rules.HeistsCompleted(-5, 25));
+        Assert.Equal(0, Rules.HeistsCompleted(100, 0));     // no stages: nothing to count
+    }
+
+    [Fact]
+    public void A_heist_completion_drop_is_raised_by_heists_completed()
+    {
+        // Palace Vault: Aphiros Medallion is 1 in 1,001 per completion, 25 stages.
+        double chance = 1 / 1001.0;
+        Assert.Equal(1, Weight(1, chance, Rules.HeistsCompleted(25 * 1001, 25)));
+        Assert.Equal(2, Weight(1, chance, Rules.HeistsCompleted(25 * 1002, 25)));
+    }
+
+    [Fact]
     public void A_pet_gets_likelier_each_time_the_xp_passes_its_scale_again()
     {
         const double scale = 13_034_431;

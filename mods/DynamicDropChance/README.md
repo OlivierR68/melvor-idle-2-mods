@@ -18,7 +18,7 @@ Tested with loader 0.3.0 and game v0.11.8.
 - **Dungeon rewards.** The same rule applies to dungeon reward tables (Wurm Hunt, Shiftsand Ruins, Glowsquid Caverns),
   counted in completions.
 - **Skilling drops.** The same rule applies to the skills' rare extra items, counted in that skill's tries. A drop
-  rolled on its own (a bird nest per hit) gets its chance multiplied; a pickpocket's rare drop gets its weight
+  rolled on its own (a bird nest per hit) gets its chance multiplied; a pickpocket's or a Heist's drop gets its weight
   multiplied, like an enemy drop. Each skill has its own switch, all on by default:
 
   | Skill | Rare drops | Counted in |
@@ -28,10 +28,13 @@ Tested with loader 0.3.0 and game v0.11.8.
   | Mining | geodes | rocks hit |
   | Firemaking | cinders | fires lit |
   | Thieving | each target's rare drops | successful pickpockets of that target |
+  | Thieving (Heists) | common drops (silver keys, staves...), completion drops (Winged Boots, Aphiros Medallion...) | successful steps of that Heist (common), Heists completed (completion) |
   | Hunting | torag cores, belra crystals | catches of that animal |
 
   The game counts Woodcutting, Fishing, Mining and Firemaking for the whole skill, not per tree, fishing spot, rock or
-  log, so those drops use the skill's total. Agility marks and Astrology's events are never rare enough (or are not
+  log, so those drops use the skill's total. The game does not count Heists completed either: the mod takes that
+  Heist's successful steps divided by its stages, rounded down (a skipped stage makes it count a little less than
+  were done, never more). Agility marks and Astrology's events are never rare enough (or are not
   item drops), so they are left alone.
 - **Opening containers.** Geodes, nests, chests and every other item you open in the bank: a rare item in its
   contents gets likelier with the number of times you have opened that container (the game's own "Times Opened"

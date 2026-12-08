@@ -47,6 +47,8 @@ public static class Boosts
     static readonly MethodInfo s_setScale = Setter(typeof(ChancePerExperienceTrigger), nameof(ChancePerExperienceTrigger.ScaleFactor));
     static readonly FieldInfo s_table = Field(typeof(ItemDropTableChance), "_table");
     static readonly FieldInfo s_rareTable = Field(typeof(ThievingRecipe), "_rareDropTable");
+    static readonly FieldInfo s_commonTable = Field(typeof(ThievingRecipe), "_commonDropTable");
+    static readonly FieldInfo s_completionTable = Field(typeof(ThievingRecipe), "_completionDropTable");
     static readonly FieldInfo s_openTable = Field(typeof(OpenableCapability), "_dropTable");
 
     static readonly ConditionalWeakTable<WeightedTable<WeightedItemDrop>, int[]> s_weights = new();
@@ -66,6 +68,12 @@ public static class Boosts
 
     /// <summary>A pickpocket's rare drops, rolled after its rare loot chance.</summary>
     public static Table RareDrops(ThievingRecipe recipe) => new((WeightedTable<WeightedItemDrop>)s_rareTable.GetValue(recipe)!, recipe.BaseRareLootChance);
+
+    /// <summary>A Heist's common drops, rolled after its common loot chance at each successful step.</summary>
+    public static Table CommonDrops(ThievingRecipe recipe) => new((WeightedTable<WeightedItemDrop>)s_commonTable.GetValue(recipe)!, recipe.BaseCommonLootChance);
+
+    /// <summary>A Heist's completion drops: one roll each time all its stages are done.</summary>
+    public static Table CompletionDrops(ThievingRecipe recipe) => new((WeightedTable<WeightedItemDrop>)s_completionTable.GetValue(recipe)!, 1);
 
     /// <summary>What opening a container gives: one roll of its table each time.</summary>
     public static Table Contents(OpenableCapability openable) => new((WeightedTable<WeightedItemDrop>)s_openTable.GetValue(openable)!, 1);

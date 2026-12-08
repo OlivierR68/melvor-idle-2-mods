@@ -71,9 +71,18 @@ public partial class DynamicDropChanceMod
         {
             ThievingRecipeStatistic? stolen = Statistic<ThievingRecipeStatistic>(game, "ThievingSuccessfulAction");
             foreach (ThievingRecipe recipe in game.Data.GetDataRegistryOutput<ThievingRecipe>().GetAllObjects())
+            {
+                Func<double> successes = () => stolen?.GetValue(recipe) ?? 0;
                 if (recipe.RareDropTable.Items.Count > 0)
-                    Group("Thieving").Add(new Source(recipe.DisplayName.Text, "Thieving", "pickpockets",
-                        () => stolen?.GetValue(recipe) ?? 0, [Boosts.RareDrops(recipe)], []));
+                    Group("Thieving").Add(new Source(recipe.DisplayName.Text, "Thieving", "pickpockets", successes, [Boosts.RareDrops(recipe)], []));
+                if (recipe.RecipeType?.LocalId != "Heist") continue;
+                // A Heist: its common drops by successful steps, its completion drops by Heists completed.
+                if (recipe.CommonDropTable.Items.Count > 0)
+                    Group("Thieving").Add(new Source(recipe.DisplayName.Text, "Thieving", "Heist steps", successes, [Boosts.CommonDrops(recipe)], []));
+                if (recipe.CompletionDropTable.Items.Count > 0)
+                    Group("Thieving").Add(new Source(recipe.DisplayName.Text + " (completion)", "Thieving", "Heists completed",
+                        () => Rules.HeistsCompleted(successes(), recipe.Stages), [Boosts.CompletionDrops(recipe)], []));
+            }
             Watch(game, thieving.Experience, "Thieving");
         }
     }
