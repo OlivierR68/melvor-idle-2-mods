@@ -37,7 +37,7 @@ public class PackageTests
     public void The_repaired_one_gives_more_coal() => Assert.True(Package.RepairedCoal > Package.DamagedCoal);
 
     [Fact]
-    public void Smithing_repairs_it_at_level_72_with_the_damaged_one_coal_runite_and_yew()
+    public void Smithing_repairs_it_at_level_72_with_the_damaged_one_coal_runite_and_silver()
     {
         JsonNode p = Added();
         JsonNode recipe = Find(List(p, "ArtisanRecipe"), Package.Repaired)!;
@@ -46,7 +46,7 @@ public class PackageTests
         Assert.Equal("MelvorBase:SmithingMiningTools", (string)recipe["Subcategory"]!);
         Assert.Equal(Id(Package.Repaired), (string)recipe["Products"]![0]!["Item"]!);
         var ingredients = recipe["Ingredients"]!["Items"]!.AsArray().Select(i => (string)i!["Item"]!).ToList();
-        Assert.Equal(new[] { Package.Damaged, "Coal", "RuniteBar", "YewLog" }.Select(Id), ingredients);
+        Assert.Equal(new[] { Package.Damaged, "Coal", "RuniteBar", "SilverBar" }.Select(Id), ingredients);
         // Every ingredient is an item of the game (or the damaged pickaxe).
         Assert.All(ingredients, i => Assert.NotNull(Find(List(p, "Item"), i[Package.Namespace.Length..])));
     }

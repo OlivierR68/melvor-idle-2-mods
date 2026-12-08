@@ -5,78 +5,6 @@
  "Objects": {
   "Item": [
    {
-    "Id": "YewLog",
-    "DisplayName": {
-     "Singular": "Yew Log",
-     "Plural": "Yew Logs"
-    },
-    "Description": null,
-    "Icon": "res://Assets/Items/YewLog.png",
-    "SellsFor": {
-     "Currency": "MelvorBase:GoldPieces",
-     "Quantity": 73
-    },
-    "Capabilities": {},
-    "BankTags": [
-     {
-      "BankTag": "MelvorBase:Woodcutting",
-      "IsProduct": true,
-      "IsIngredient": false
-     },
-     {
-      "BankTag": "MelvorBase:Farming",
-      "IsProduct": true,
-      "IsIngredient": false
-     },
-     {
-      "BankTag": "MelvorBase:Ranching",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Firemaking",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Quests",
-      "IsProduct": true,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Fletching",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Runecrafting",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Beastcrafting",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Herblore",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Thieving",
-      "IsProduct": true,
-      "IsIngredient": false
-     },
-     {
-      "BankTag": "MelvorBase:Shop",
-      "IsProduct": false,
-      "IsIngredient": true
-     }
-    ],
-    "IgnoreCompletion": false
-   },
-   {
     "Id": "Stone",
     "DisplayName": {
      "Singular": "Stone",
@@ -677,6 +605,58 @@
       "BankTag": "MelvorBase:Smithing",
       "IsProduct": true,
       "IsIngredient": false
+     }
+    ],
+    "IgnoreCompletion": false
+   },
+   {
+    "Id": "SilverBar",
+    "DisplayName": {
+     "Singular": "Silver Bar",
+     "Plural": "Silver Bars"
+    },
+    "Description": null,
+    "Icon": "res://Assets/Items/SilverBar.png",
+    "SellsFor": {
+     "Currency": "MelvorBase:GoldPieces",
+     "Quantity": 24
+    },
+    "Capabilities": {},
+    "BankTags": [
+     {
+      "BankTag": "MelvorBase:Smithing",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Crafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Beastcrafting",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Thieving",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Combat",
+      "IsProduct": true,
+      "IsIngredient": false
+     },
+     {
+      "BankTag": "MelvorBase:Upgrade",
+      "IsProduct": false,
+      "IsIngredient": true
+     },
+     {
+      "BankTag": "MelvorBase:Quests",
+      "IsProduct": false,
+      "IsIngredient": true
      }
     ],
     "IgnoreCompletion": false

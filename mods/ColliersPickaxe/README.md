@@ -19,7 +19,7 @@ Put it in the toolbelt's Mining Tool slot. The coal comes when a rock breaks (or
   (0.85%) and the Stoner's Pickaxe (2.12%), just below the Gold Nugget (1.06%). Geodes come from Mining, from the Stone Mason in
   Thieving and from some enemies.
 - **Repairing it.** Smithing level 72, Special / Unique → Mining Tools, right after the Stoner's Pickaxe:
-  1 Collier's Pickaxe (Damaged) + 1,000 Coal + 100 Runite Bars + 200 Yew Logs, for 5,000 Smithing XP.
+  1 Collier's Pickaxe (Damaged) + 500 Coal + 100 Runite Bars + 200 Silver Bars, for 5,000 Smithing XP.
 - The game's own windows show it like any other item: the Geode's drop table, the bank, the completion log and the
   Smithing list.
 
