@@ -143,11 +143,12 @@ public partial class DynamicDropChanceMod
         return scroll;
     }
 
-    /// <summary>A line of a list: the skill's small icon, the item's or pet's icon, the text; the rest in its tooltip.</summary>
+    /// <summary>A line of a list: the skill's icon, the item's or pet's icon (same size, spaced), the text; the rest in its tooltip.</summary>
     static void AddRow(VBoxContainer rows, Texture2D? skill, Texture2D? icon, string text, string tooltip)
     {
         var row = new HBoxContainer { TooltipText = tooltip, MouseFilter = Control.MouseFilterEnum.Stop };
-        row.AddChild(Icon(skill, 20));
+        row.AddThemeConstantOverride("separation", 8);
+        row.AddChild(Icon(skill, 32));
         row.AddChild(Icon(icon, 32));
         row.AddChild(new Label { Text = text, ClipText = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Pass });
         rows.AddChild(row);

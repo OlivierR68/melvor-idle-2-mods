@@ -95,7 +95,7 @@ dotnet test tests/DynamicDropChance.Tests
   - Pets get likelier with the skill's XP (on by default)
   - Pet multiplier (default 1)
 - **Right:** every drop whose chance is raised now, as the game's chance and the current one in percent
-  ("Redwood Tree Seed: 0.08% → 0.80%"), with the small icon of its skill (combat for enemies and dungeons, the bank
+  ("Redwood Tree Seed: 0.08% → 0.80%"), with the icon of its skill (combat for enemies and dungeons, the bank
   for opened containers). Hover a drop to see where it comes from and the count behind it
   (kills, completions, catches, times opened...).
   Below it are the skill pets you have not found yet, with their skill's icon and their chance per XP gained in
