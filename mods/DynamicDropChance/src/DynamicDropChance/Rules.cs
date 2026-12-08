@@ -59,6 +59,16 @@ public static class Rules
     }
 
     /// <summary>
+    /// A chance as a percentage with two decimals ("0.15%"), more for the rarest so they never show as 0.00%.
+    /// </summary>
+    public static string Percent(double chance)
+    {
+        double p = Math.Max(0, chance) * 100;
+        string format = p == 0 || p >= 0.01 ? "0.00" : "0.00" + new string('#', Math.Min(8, (int)Math.Ceiling(-Math.Log10(p)) - 1));
+        return p.ToString(format, System.Globalization.CultureInfo.InvariantCulture) + "%";
+    }
+
+    /// <summary>
     /// How many times a Heist was completed, from its successful steps: the game keeps no count of completions, and
     /// each success moves the Heist one stage on (two when a stage is skipped), so this is never more than were done.
     /// </summary>

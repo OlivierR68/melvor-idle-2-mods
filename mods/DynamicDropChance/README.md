@@ -86,11 +86,12 @@ dotnet test tests/DynamicDropChance.Tests
   - Custom multiplier (default 1): applied after the maximum
   - Dungeon reward tables too (on by default)
   - Message when a drop's chance goes up (on by default)
-  - Skills and containers: one check each for Woodcutting, Fishing, Mining, Firemaking, Thieving, Hunting and
-    Opening (geodes, nests, chests), all on by default
+  - Skills and containers, in one column: one check each for Opening (geodes, nests, chests), Woodcutting, Fishing,
+    Mining, Firemaking, Thieving and Hunting, all on by default
   - Pets get likelier with the skill's XP (on by default)
   - Pet multiplier (default 1)
-- **Right:** every drop whose chance is raised now, showing the game's chance, the current one and the count it comes from
+- **Right:** every drop whose chance is raised now, as the game's chance and the current one in percent
+  ("Redwood Tree Seed: 0.08% → 0.80%"). Hover a drop to see where it comes from and the count behind it
   (kills, completions, catches, times opened...).
   Below it are the skill pets you have not found yet, with their chance per XP.
 

@@ -80,6 +80,17 @@ public class RulesTests
     }
 
     [Fact]
+    public void A_chance_shows_as_a_percentage_never_rounded_to_zero()
+    {
+        Assert.Equal("0.08%", Rules.Percent(1 / 1250.0));
+        Assert.Equal("0.80%", Rules.Percent(1 / 125.0));
+        Assert.Equal("100.00%", Rules.Percent(1));
+        Assert.Equal("0.00%", Rules.Percent(0));
+        Assert.Equal("0.001%", Rules.Percent(0.00001));
+        Assert.Equal("0.0000077%", Rules.Percent(1 / 13_034_431.0));
+    }
+
+    [Fact]
     public void Heists_completed_are_whole_runs_of_successful_steps()
     {
         Assert.Equal(0, Rules.HeistsCompleted(24, 25));     // not done yet

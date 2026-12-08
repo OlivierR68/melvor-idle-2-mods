@@ -86,8 +86,8 @@ public partial class DynamicDropChanceMod
         left.AddChild(Check("Message when a drop's chance goes up", _settings.Notify, v => _settings.Notify = v));
         left.AddChild(new HSeparator());
         left.AddChild(new Label { Text = "Skills and containers", Modulate = Gold });
-        var skills = new GridContainer { Columns = 2 };
-        foreach (string group in Settings.SkillGroups)
+        var skills = new VBoxContainer();
+        foreach (string group in Settings.SkillGroups.OrderBy(g => g != Settings.Opening))
             skills.AddChild(Check(group == Settings.Opening ? "Opening (geodes, nests, chests)" : group,
                 _settings.IsOn(group), v => _settings.Skills[group] = v));
         left.AddChild(skills);
@@ -146,8 +146,10 @@ public partial class DynamicDropChanceMod
             .OrderBy(r => r.BaseChance).ToList();
         _dropsTitle.Text = $"Drops with a raised chance ({raised.Count})";
         foreach (Raised r in raised)
-            _drops.AddItem($"{Name(r.Item)} from {r.Source.Name}: {OneIn(r.BaseChance)} → {OneIn(r.Chance)}" +
-                $" ({r.Source.Count():N0} {r.Source.Unit})", r.Item.Icon);
+        {
+            int i = _drops.AddItem($"{Name(r.Item)}: {Rules.Percent(r.BaseChance)} → {Rules.Percent(r.Chance)}", r.Item.Icon);
+            _drops.SetItemTooltip(i, $"From {r.Source.Name} ({r.Source.Count():N0} {r.Source.Unit})");
+        }
         foreach (var (pet, trigger, skill, active) in _pets.OrderBy(p => p.Skill))
         {
             if (active is { IsUnlocked: true }) continue;
