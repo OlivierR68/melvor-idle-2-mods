@@ -99,7 +99,7 @@ public partial class DynamicDropChanceMod : IMod
         var skills = new Dictionary<ExperienceComponent, string>();
         foreach (var skill in game.LeveledEntities) skills.TryAdd(skill.Experience, skill.DisplayName.Text);
         foreach (Pet pet in game.Data.GetDataRegistryOutput<Pet>().GetAllObjects())
-            if (pet.Trigger is ChancePerExperienceTrigger trigger)
+            if (pet.Trigger is ChancePerExperienceTrigger trigger && !Rules.IsMasterPet(pet.LocalId))
                 _pets.Add((pet, trigger, skills.GetValueOrDefault(trigger.Component, ""), active.GetValueOrDefault(pet)));
 
         AttachSkills(game);

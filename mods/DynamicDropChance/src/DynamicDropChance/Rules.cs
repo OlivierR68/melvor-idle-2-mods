@@ -69,8 +69,8 @@ public static class Rules
     }
 
     /// <summary>
-    /// A skill's Master Pet (WoodcuttingMasterPet...): not finished in the game yet (no artwork, no bonus), so the
-    /// window leaves it out of the pets still to find.
+    /// A skill's Master Pet (WoodcuttingMasterPet...): not finished in the game yet (no artwork, no bonus), so its
+    /// chance is left as the game has it and the window does not list it.
     /// </summary>
     public static bool IsMasterPet(string localId) => localId.EndsWith("MasterPet", StringComparison.Ordinal);
 
