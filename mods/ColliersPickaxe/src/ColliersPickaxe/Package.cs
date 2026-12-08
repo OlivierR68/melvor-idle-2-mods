@@ -7,7 +7,8 @@ namespace ColliersPickaxe;
 /// <summary>
 /// Adds the Collier's Pickaxe to the game's base data package (MelvorBase.json): the damaged and repaired items, cloned
 /// from the Stoner's Pickaxe ones, the Smithing recipe that repairs it and its place in the Geode's drop table. The
-/// game then registers them itself, before a save is read. Only JSON: the tests run without the game.
+/// game then registers them itself, before a save is read, and shows the coal in the items' Bonuses. Only JSON: the
+/// tests run without the game.
 /// </summary>
 public static class Package
 {
@@ -24,6 +25,14 @@ public static class Package
     /// <summary>The Smithing list's order: Stoner's Pickaxe is 14700000, Essence Imbued 14800000.</summary>
     public const int RecipePriority = 14750000;
 
+    /// <summary>
+    /// The coal is given by the mod's code, but the item shows it in its Bonuses as the game's own bonuses do: a
+    /// modifier, here "+1 base product quantity" of Mining for a product no rock has (Yew Log), so it changes nothing,
+    /// with a text of its own for that combination of stat and context (the game picks a text by both).
+    /// </summary>
+    public const string BonusStat = "FlatProductQuantity", BonusItem = "YewLog";
+    public const string BonusText = "{Value:+0;-#} Coal per Rock Break in {LocalContext.Component.Entity.DisplayName}";
+
     public static readonly (string Item, int Quantity)[] Ingredients =
     {
         (Damaged, 1), ("Coal", 1000), ("RuniteBar", 100),
@@ -36,12 +45,20 @@ public static class Package
         if (items.Any(i => (string?)i?["Id"] == Damaged)) return package;
         JsonArray recipes = Array(package["Objects"]!, "ArtisanRecipe");
 
-        items.Add(Item(Find(items, "StonersPickaxeDamaged"), Damaged, "Collier's Pickaxe (Damaged)",
-            $"Gives {DamagedCoal} Coal each time a rock breaks. Maybe you should repair this in Smithing."));
-        JsonObject repaired = Item(Find(items, "StonersPickaxe"), Repaired, "Collier's Pickaxe",
-            $"Gives {RepairedCoal} Coal each time a rock breaks.");
+        items.Add(Item(Find(items, "StonersPickaxeDamaged"), Damaged, "Collier's Pickaxe (Damaged)", DamagedCoal));
+        JsonObject repaired = Item(Find(items, "StonersPickaxe"), Repaired, "Collier's Pickaxe", RepairedCoal);
         repaired["SellsFor"]!["Quantity"] = 75000;
         items.Add(repaired);
+
+        Array(package, "ComponentModifierDescriptions").Add(new JsonObject
+        {
+            ["Key"] = new JsonObject
+            {
+                ["Stat"] = new JsonObject { ["StatsType"] = "MelvorBase:MiningAction", ["Name"] = BonusStat },
+                ["LocalContextObjectCombination"] = new JsonArray("Component", "Item"),
+            },
+            ["TemplateString"] = BonusText,
+        });
 
         recipes.Add(Recipe(Find(recipes, "StonersPickaxe")));
         Array(package["EntityConfig"]!["MelvorBase:Smithing"]!, "Recipes")
@@ -60,17 +77,25 @@ public static class Package
     }
 
     /// <summary>
-    /// A copy of a Stoner's Pickaxe item with its own id, name and description and no stat bonus. It keeps the Stoner's
-    /// picture: the mod puts its own on once the game is loaded.
+    /// A copy of a Stoner's Pickaxe item with its own id and name, the Stoner's description ("Maybe you should repair
+    /// this in Smithing." when damaged) and the coal as its only bonus. It keeps the Stoner's picture: the mod puts its
+    /// own on once the game is loaded.
     /// </summary>
-    static JsonObject Item(JsonObject stoners, string id, string name, string description)
+    static JsonObject Item(JsonObject stoners, string id, string name, int coal)
     {
         JsonObject item = stoners.DeepClone().AsObject();
         item["Id"] = id;
         item["DisplayName"] = new JsonObject { ["Singular"] = name, ["Plural"] = name };
-        item["Description"] = description;
-        if (item["Capabilities"]?["MelvorBase:Toolbelt"]?["Bonuses"] is JsonObject bonuses)
-            bonuses["Component"] = new JsonArray();
+        if (item["Capabilities"]?["MelvorBase:Toolbelt"]?["Bonuses"] is JsonObject bonuses
+            && bonuses["Component"] is JsonArray { Count: > 0 } stone)
+        {
+            // The Stoner's stone bonus, turned into the coal one: same stat type and Mining context.
+            JsonObject bonus = stone[0]!.DeepClone().AsObject();
+            bonus["Stat"]!["Name"] = BonusStat;
+            bonus["Value"] = coal;
+            bonus["LocalContext"]!["Item"] = Namespace + BonusItem;
+            bonuses["Component"] = new JsonArray(bonus);
+        }
         return item;
     }
 

@@ -13,7 +13,8 @@ Tested with loader 0.3.0 and game v0.11.8.
 | Collier's Pickaxe (Damaged) | +1 Coal each time a rock breaks |
 | Collier's Pickaxe | +2 Coal each time a rock breaks |
 
-Put it in the toolbelt's Mining Tool slot. The coal comes when a rock breaks (or shatters), not on every hit.
+Put it in the toolbelt's Mining Tool slot. The coal comes when a rock breaks (or shatters), not on every hit. The
+item's Bonuses show it like the game's own pickaxes do: "+1 Coal per Rock Break in Mining".
 
 - **Where to find it.** It is in the Geode's contents, at 9 in 943 (about 0.95%). That is between the Essence Imbued Pickaxe
   (0.85%) and the Stoner's Pickaxe (2.12%), just below the Gold Nugget (1.06%). Geodes come from Mining, from the Stone Mason in
@@ -63,9 +64,13 @@ dotnet test tests/ColliersPickaxe.Tests
 Melvor Mod Loader cannot add items. The game has a debug setting, `LoadLocalDataPackages`, that makes it load its
 base data (`MelvorBase.json`) from `%APPDATA%\Games By Malcs\Melvor Idle 2\local_data\` instead of from the game files.
 At each start, the mod reads the game's own `MelvorBase.json` and adds the two items (copies of the Stoner's Pickaxe
-items without their stone bonus), the Smithing recipe and the Geode entry. It writes the result there and turns the
-setting on. The game then loads the pickaxe like any of its own items, before your save is read. The file is made
-again from the game's data at every start, so it follows game updates, and it is deleted when the game closes.
+items), the Smithing recipe and the Geode entry. It writes the result there and turns the setting on. The game then
+loads the pickaxe like any of its own items, before your save is read. The file is made again from the game's data at
+every start, so it follows game updates, and it is deleted when the game closes.
+
+The coal bonus line is a Mining bonus of +1 (or +2) base product quantity for Yew Logs, which no rock gives, so it
+changes nothing by itself. The mod adds a text for that bonus, "+1 Coal per Rock Break in Mining", since the game
+picks a bonus's text by its stat and context.
 
 Once a character is open, the mod shows its own pictures in place of the Stoner's ones, and adds the coal to the bank
 when a rock breaks with either pickaxe equipped.

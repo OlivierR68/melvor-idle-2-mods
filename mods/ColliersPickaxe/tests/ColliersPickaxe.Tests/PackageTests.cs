@@ -16,21 +16,52 @@ public class PackageTests
     static string Id(string local) => Package.Namespace + local;
 
     [Fact]
-    public void Both_pickaxes_are_mining_tools_without_a_stat_bonus()
+    public void Both_pickaxes_are_mining_tools_showing_their_coal_as_their_only_bonus()
     {
         JsonArray items = List(Added(), "Item");
-        foreach (string id in new[] { Package.Damaged, Package.Repaired })
+        foreach (var (id, coal) in new[] { (Package.Damaged, Package.DamagedCoal), (Package.Repaired, Package.RepairedCoal) })
         {
             JsonNode item = Find(items, id)!;
             Assert.StartsWith("Collier's Pickaxe", (string)item["DisplayName"]!["Singular"]!);
             Assert.Equal(item["DisplayName"]!["Singular"]!.ToString(), item["DisplayName"]!["Plural"]!.ToString());
             JsonNode toolbelt = item["Capabilities"]!["MelvorBase:Toolbelt"]!;
             Assert.Equal(Id("MiningTool"), (string)toolbelt["FitsInSlot"]!);
-            Assert.Empty(toolbelt["Bonuses"]!["Component"]!.AsArray());
-            Assert.Contains("Coal each time a rock breaks", (string)item["Description"]!);
+            JsonNode bonus = Assert.Single(toolbelt["Bonuses"]!["Component"]!.AsArray())!;
+            Assert.Equal(Package.BonusStat, (string)bonus["Stat"]!["Name"]!);
+            Assert.Equal(coal, (int)bonus["Value"]!);
+            Assert.Equal("MelvorBase:Mining", (string)bonus["LocalContext"]!["Component"]!["Entity"]!);
+            Assert.Equal(Id(Package.BonusItem), (string)bonus["LocalContext"]!["Item"]!);
         }
+        // The descriptions are the Stoner's ones: "repair this" on the damaged one, none on the repaired one.
+        Assert.Equal("Maybe you should repair this in Smithing.", (string)Find(items, Package.Damaged)!["Description"]!);
+        Assert.Null(Find(items, Package.Repaired)!["Description"]);
         // The Stoner's Pickaxe it is cloned from keeps its own bonus.
         Assert.NotEmpty(Find(items, "StonersPickaxe")!["Capabilities"]!["MelvorBase:Toolbelt"]!["Bonuses"]!["Component"]!.AsArray());
+    }
+
+    [Fact]
+    public void The_bonus_changes_nothing_in_mining_since_no_rock_gives_its_item()
+    {
+        string bonusItem = Id(Package.BonusItem);
+        foreach (JsonNode rock in List(Added(), "MiningRecipe"))
+        {
+            string rockItems = rock.ToJsonString();
+            Assert.DoesNotContain(bonusItem + "\"", rockItems);   // product, bar, stone, essence or per-hit item
+        }
+        Assert.NotEqual("Coal", Package.BonusItem);   // the Coal rock's own product: +1 there would be real
+    }
+
+    [Fact]
+    public void The_bonus_has_a_text_of_its_own_saying_the_coal()
+    {
+        JsonNode before = Base(), after = Added();
+        static string Key(JsonNode d) => d["Key"]!.ToJsonString();
+        var old = before["ComponentModifierDescriptions"]!.AsArray().Select(Key).ToHashSet();
+        var added = after["ComponentModifierDescriptions"]!.AsArray().Where(d => !old.Contains(Key(d!))).ToList();
+        JsonNode text = Assert.Single(added)!;
+        Assert.Equal(Package.BonusStat, (string)text["Key"]!["Stat"]!["Name"]!);
+        Assert.Equal(new[] { "Component", "Item" }, text["Key"]!["LocalContextObjectCombination"]!.AsArray().Select(n => (string)n!));
+        Assert.Contains("Coal per Rock Break", (string)text["TemplateString"]!);
     }
 
     [Fact]

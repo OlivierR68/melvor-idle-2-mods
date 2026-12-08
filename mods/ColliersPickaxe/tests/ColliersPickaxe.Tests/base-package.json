@@ -1,7 +1,232 @@
 {
  "Namespace": "MelvorBase",
  "GlobalModifierDescriptions": [],
- "ComponentModifierDescriptions": [],
+ "ComponentModifierDescriptions": [
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "DoublingChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} Output Doubling chance in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "PercentIncreaseRockBreakChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:0.##%} {Value:cond:<0?Decreased|>=0?Increased} Rock Break chance in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "PercentIncreaseRockBreakChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Category"
+    ]
+   },
+   "TemplateString": "{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Rock Break chance for {LocalContext.Category.DisplayName} in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "FlatProductQuantity"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Category",
+     "Item"
+    ]
+   },
+   "TemplateString": "{Value:+0;-#} base primary product quantity gained from Rock Type: {LocalContext.Category.DisplayName} in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "FlatOnHitItemChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Item"
+    ]
+   },
+   "TemplateString": "{Value:+0.00%;-#.##%} {LocalContext.Item.DisplayName} chance in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "PercentOnHitItemChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Item"
+    ]
+   },
+   "TemplateString": "{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} {LocalContext.Item.DisplayName} chance in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "FlatInterval"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:cond:<0?|>=0?+}{Value:intervaltime:} {LocalContext.Component.Entity.DisplayName} interval"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "FlatMinimumProspecting"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} minimum value of Rock Break bar in Mining"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "StoneItemChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} chance to gain Stone per hit in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "EssenceItemChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} chance to gain Rune Essence or Pure Essence when hitting any Rock in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "BarItemChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} chance to gain the Bar Item of the Ore per Rock Break in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "FlatProductQuantity"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Category"
+    ]
+   },
+   "TemplateString": "{Value:+0;-#} base product quantity gained from {LocalContext.Category.DisplayName} rocks in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "ShatterChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} chance for a rock to Shatter in {LocalContext.Component.Entity.DisplayName} when it breaks"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "AdditionalProductQuantityChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} chance for +1 on break product quantity in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "AdditionalProductQuantityChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Category"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} chance for +1 on break product quantity for {LocalContext.Category.DisplayName} only in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "PercentIncreaseRockBreakChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component",
+     "Recipe"
+    ]
+   },
+   "TemplateString": "{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Rock Break chance for {LocalContext.Recipe.DisplayName} in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "PercentOnHitItemChance"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} on hit item chance in {LocalContext.Component.Entity.DisplayName}"
+  },
+  {
+   "Key": {
+    "Stat": {
+     "StatsType": "MelvorBase:MiningAction",
+     "Name": "PercentInterval"
+    },
+    "LocalContextObjectCombination": [
+     "Component"
+    ]
+   },
+   "TemplateString": "{Value:+0.##%;-#.##%} {LocalContext.Component.Entity.DisplayName} interval"
+  }
+ ],
  "Objects": {
   "Item": [
    {
@@ -714,6 +939,376 @@
      }
     ],
     "Icon": "res://Assets/Items/EssenceImbuedPickaxe.png"
+   }
+  ],
+  "MiningRecipe": [
+   {
+    "Id": "Stone",
+    "Product": {
+     "Item": "MelvorBase:Stone",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Clay",
+    "Product": {
+     "Item": "MelvorBase:Clay",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "CopperOre",
+    "Product": {
+     "Item": "MelvorBase:CopperOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:CopperBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "RuneEssence",
+    "Product": {
+     "Item": "MelvorBase:RuneEssence",
+     "Quantity": 2
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Topaz",
+    "Product": {
+     "Item": "MelvorBase:UncutTopaz",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "IronOre",
+    "Product": {
+     "Item": "MelvorBase:IronOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:IronBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "SilverOre",
+    "Product": {
+     "Item": "MelvorBase:SilverOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:SilverBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Coal",
+    "Product": {
+     "Item": "MelvorBase:Coal",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Sapphire",
+    "Product": {
+     "Item": "MelvorBase:UncutSapphire",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "GoldOre",
+    "Product": {
+     "Item": "MelvorBase:GoldOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:GoldBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "MithrilOre",
+    "Product": {
+     "Item": "MelvorBase:MithrilOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:MithrilBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Ruby",
+    "Product": {
+     "Item": "MelvorBase:UncutRuby",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "AdamantiteOre",
+    "Product": {
+     "Item": "MelvorBase:AdamantiteOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:AdamantiteBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Emerald",
+    "Product": {
+     "Item": "MelvorBase:UncutEmerald",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "RuniteOre",
+    "Product": {
+     "Item": "MelvorBase:RuniteOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:RuniteBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "PureEssence",
+    "Product": {
+     "Item": "MelvorBase:PureEssence",
+     "Quantity": 2
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "DawnsteelOre",
+    "Product": {
+     "Item": "MelvorBase:DawnsteelOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:DawnsteelBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Diamond",
+    "Product": {
+     "Item": "MelvorBase:UncutDiamond",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "DragoniteOre",
+    "Product": {
+     "Item": "MelvorBase:DragoniteOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:Geode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:DragoniteBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Jadestone",
+    "Product": {
+     "Item": "MelvorBase:UncutJadestone",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "DenseCoal",
+    "Product": {
+     "Item": "MelvorBase:Coal",
+     "Quantity": 3
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "AttunedEssence",
+    "Product": {
+     "Item": "MelvorBase:AttunedEssence",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "MeteoriteOre",
+    "Product": {
+     "Item": "MelvorBase:MeteoriteOre",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [
+     {
+      "Item": "MelvorBase:ScorchedGeode",
+      "Quantity": 1,
+      "Chance": 0.0025
+     }
+    ],
+    "BarItem": "MelvorBase:MeteoriteBar",
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "FallenStar",
+    "Product": {
+     "Item": "MelvorBase:Stardust",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "GoldenFallenStar",
+    "Product": {
+     "Item": "MelvorBase:GoldenStardust",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "StoneDebris",
+    "Product": {
+     "Item": "MelvorBase:Stone",
+     "Quantity": 20
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "Sulfur",
+    "Product": {
+     "Item": "MelvorBase:Sulfur",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
+   },
+   {
+    "Id": "IcyDoorway",
+    "Product": {
+     "Item": "MelvorBase:Stone",
+     "Quantity": 1
+    },
+    "RandomProductsPerHit": [],
+    "BarItem": null,
+    "StoneItem": null,
+    "EssenceItem": null
    }
   ]
  },
