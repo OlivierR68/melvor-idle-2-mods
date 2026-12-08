@@ -26,7 +26,7 @@ public static class Package
 
     public static readonly (string Item, int Quantity)[] Ingredients =
     {
-        (Damaged, 1), ("Coal", 500), ("RuniteBar", 100), ("SilverBar", 200),
+        (Damaged, 1), ("Coal", 1000), ("RuniteBar", 100),
     };
 
     /// <summary>The package with the pickaxe in it. Unchanged when it is there already.</summary>

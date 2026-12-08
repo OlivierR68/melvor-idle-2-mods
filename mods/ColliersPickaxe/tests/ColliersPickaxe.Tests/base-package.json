@@ -608,58 +608,6 @@
      }
     ],
     "IgnoreCompletion": false
-   },
-   {
-    "Id": "SilverBar",
-    "DisplayName": {
-     "Singular": "Silver Bar",
-     "Plural": "Silver Bars"
-    },
-    "Description": null,
-    "Icon": "res://Assets/Items/SilverBar.png",
-    "SellsFor": {
-     "Currency": "MelvorBase:GoldPieces",
-     "Quantity": 24
-    },
-    "Capabilities": {},
-    "BankTags": [
-     {
-      "BankTag": "MelvorBase:Smithing",
-      "IsProduct": true,
-      "IsIngredient": false
-     },
-     {
-      "BankTag": "MelvorBase:Crafting",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Beastcrafting",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Thieving",
-      "IsProduct": true,
-      "IsIngredient": false
-     },
-     {
-      "BankTag": "MelvorBase:Combat",
-      "IsProduct": true,
-      "IsIngredient": false
-     },
-     {
-      "BankTag": "MelvorBase:Upgrade",
-      "IsProduct": false,
-      "IsIngredient": true
-     },
-     {
-      "BankTag": "MelvorBase:Quests",
-      "IsProduct": false,
-      "IsIngredient": true
-     }
-    ],
-    "IgnoreCompletion": false
    }
   ],
   "ArtisanRecipe": [
