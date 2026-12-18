@@ -46,6 +46,8 @@ The project files assume the default Steam folder. If the game is in another Ste
 
 ## Release
 
+The text of each mod's Nexus Mods page (summary, description, requirements, changelog) is in [`nexus/`](nexus).
+
 `release.ps1` makes the zips in `releases/`, ready to upload to Nexus Mods: for each mod it runs its tests (a
 failing test stops it), builds it in Release into a temporary folder (so the game can stay open) and writes
 `releases/<ModName>-<version>.zip`, replacing that mod's older zip. The version is the project's `<Version>`.
