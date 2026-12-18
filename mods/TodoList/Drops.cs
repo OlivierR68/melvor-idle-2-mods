@@ -81,7 +81,8 @@ public partial class TodoListMod
     /// </summary>
     void HoverPins()
     {
-        Control? hovered = _ctx.Tree.Root.GuiGetHoveredControl();
+        // untyped: some of the game's views under the mouse (Hunting's TraplessHuntingToggleView) do not cast to Control
+        Control? hovered = _ctx.Tree.Root.Call(Viewport.MethodName.GuiGetHoveredControl).AsGodotObject() as Control;
         foreach ((Control row, TextureButton pin) in _rowPins.Concat(_taskPins))
         {
             if (!GodotObject.IsInstanceValid(row) || !GodotObject.IsInstanceValid(pin) || !pin.Visible || !row.IsVisibleInTree()) continue;

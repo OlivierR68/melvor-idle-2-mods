@@ -73,16 +73,26 @@ public partial class TodoListMod : IMod
 
     void OnFrame()
     {
-        if (_game != null) HoverPins();
+        if (_game != null) Safely(HoverPins);
         if (++_frame % 20 != 0) return;
         CharacterFrame();
         if (_game == null) return;
-        EnsureTab();
-        HookPages();
-        HookTasks();
-        HookRows();
-        if (_frame % 60 == 0) { RefreshWindow(); CheckDone(); }
+        // one part failing (a game update, a view the mod did not expect) must not switch the others off
+        Safely(EnsureTab);
+        Safely(HookPages);
+        Safely(HookTasks);
+        Safely(HookRows);
+        if (_frame % 60 == 0) { Safely(RefreshWindow); Safely(CheckDone); }
         if (_countsChanged && _frame % 300 == 0) { _countsChanged = false; Save(); }   // every 5 seconds at most
+    }
+
+    readonly HashSet<string> _failed = new();
+
+    /// <summary>Runs one part of the frame; an error is logged once per part, and the part is tried again next time.</summary>
+    void Safely(Action part)
+    {
+        try { part(); }
+        catch (Exception e) { if (_failed.Add(part.Method.Name)) _ctx.Log($"{part.Method.Name} failed: {e}"); }
     }
 
     void CharacterFrame()
