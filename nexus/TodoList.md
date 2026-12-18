@@ -1,6 +1,6 @@
 # Todo List
 
-**Version:** 0.1.0
+**Version:** 0.1.1
 
 ## Summary
 
@@ -79,9 +79,16 @@ Upload these from [`img/TodoList`](img/TodoList), in this order, with their capt
 
 ## File description
 
-Todo List 0.1.0. Extract into the Melvor Idle 2 game folder (it holds `mods\TodoList\TodoList.dll`).
+Todo List 0.1.1. Extract into the Melvor Idle 2 game folder (it holds `mods\TodoList\TodoList.dll`).
 
 ## Changelog
+
+**0.1.1**
+
+- Products Gained (and Recipe Creations) add up what the bank receives, so using the product elsewhere no longer
+  lowers the progress.
+- Ingredients Spent counts only what the pin's skill uses up, as the game's own stop option does.
+- An item with no known amount per action (Charcoal in Firemaking) is no longer shown completed at 0.
 
 **0.1.0**
 

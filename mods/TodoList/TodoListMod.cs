@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using GamesByMalcs.Melvor2;
+using GamesByMalcs.Melvor2.Components.Actions;
 using GamesByMalcs.Melvor2.Components.ArtisanAction;
 using GamesByMalcs.Melvor2.CustomControls;
 using GamesByMalcs.Melvor2.Data.Items;
@@ -81,6 +82,7 @@ public partial class TodoListMod : IMod
         HookTasks();
         HookRows();
         if (_frame % 60 == 0) { RefreshWindow(); CheckDone(); }
+        if (_countsChanged && _frame % 300 == 0) { _countsChanged = false; Save(); }   // every 5 seconds at most
     }
 
     void CharacterFrame()
@@ -92,6 +94,62 @@ public partial class TodoListMod : IMod
         _makers = new();
         _makersRead = 0;
         CloseAll();
+        if (now != null) Track(now);
+    }
+
+    bool _countsChanged;
+
+    /// <summary>
+    /// Counts each pin's gains and spending as they happen: Products Gained (and Recipe Creations) add what the bank
+    /// receives, so using the product in another recipe takes nothing away; Ingredients Spent adds what the pin's skill
+    /// uses up in its actions, as the game's own stop option counts it (selling or another skill's use does not count).
+    /// </summary>
+    void Track(Game game)
+    {
+        if (Bank(game) is not { } bank) { _ctx.Log("The bank was not found: Gained and Spent count the bank's difference."); return; }
+        // pins from before: they start from what their bank difference shows now
+        foreach (Pin pin in _store.For(game.CharacterName).Where(p => p.Kind == PinKind.Recipe && !p.Tracked))
+        {
+            long Have(string id) => id != "" && game.Data.Database.GetDataClassRegistry<Item>().TryGetObjectById(id, out Item? item)
+                ? bank.Inventory.GetQuantity(item) : 0;
+            pin.Got = pin.Mode is PinMode.Gained or PinMode.Actions ? Math.Max(0, Have(pin.Product) - pin.Baseline) : 0;
+            pin.Used = pin.Mode == PinMode.Spent ? Math.Max(0, pin.Baseline - Have(pin.Ingredient)) : 0;
+            pin.Tracked = true;
+            _countsChanged = true;
+        }
+        bank.Inventory.ItemQuantityChanged += (_, e) =>
+        {
+            // never let a problem here reach the game's own code
+            try
+            {
+                if (!ReferenceEquals(game, _game) || e.Item == null) return;
+                long change = (long)e.NewValue - (long)e.OldValue;
+                if (change == 0) return;
+                foreach (Pin pin in _store.For(game.CharacterName))
+                {
+                    if (pin.Kind != PinKind.Recipe || !pin.Tracked) continue;
+                    if (change > 0 && pin.Mode is PinMode.Gained or PinMode.Actions && pin.Product == e.Item.Id) { pin.Got += change; _countsChanged = true; }
+                }
+            }
+            catch (Exception) { }
+        };
+        // each skill's actions take their ingredients through their own inventory: a negative ItemAdded is a use
+        foreach (GameEntity entity in game.Entities.GetAllObjects())
+            foreach (IInventoryWalletComponent action in entity.Components.Values.OfType<ActionComponent>().OfType<IInventoryWalletComponent>())
+            {
+                string skill = entity.Id;
+                action.Inventory.ItemAdded += (_, e) =>
+                {
+                    try
+                    {
+                        if (!ReferenceEquals(game, _game) || e.Item == null || e.Quantity >= 0) return;
+                        foreach (Pin pin in _store.For(game.CharacterName))
+                            if (pin.Kind == PinKind.Recipe && pin.Tracked && pin.Mode == PinMode.Spent && pin.Skill == skill && pin.Ingredient == e.Item.Id)
+                            { pin.Used -= e.Quantity; _countsChanged = true; }
+                    }
+                    catch (Exception) { }
+                };
+            }
     }
 
     /// <summary>The makers, read again every 30 seconds (bonuses, levels and unlocks change).</summary>

@@ -40,7 +40,9 @@ public sealed class PinPlan
     public List<Line> Ingredients { get; } = new();
     public double OwnSeconds => Maker == null ? 0 : Actions * Maker.Seconds;
     public double TotalSeconds => OwnSeconds + Ingredients.Sum(Sum);
-    public bool Done => Maker != null && Actions <= 0;
+    /// <summary>The goal is met.</summary>
+    public bool Met { get; init; }
+    public bool Done => Maker != null && Met;
     /// <summary>Some time could not be told (no maker, or one whose time is unknown).</summary>
     public bool Partial => Ingredients.Any(Unknown);
 
@@ -63,13 +65,15 @@ public static class Planner
             ?? makers.FirstOrDefault(m => m.Skill.Id == pin.Skill && m.Id == pin.Recipe);
         if (maker == null && pin.Recipe == "" && GameAccess.CurrentGame is { } game) maker = Catalog.ItemSource(makers, game, pin.Skill, pin.Product);
         if (maker == null) return new PinPlan { Pin = pin };
+        if (pin.Product == "" && maker.Product != null) pin.Product = maker.Product.Id;   // what TodoListMod.Track counts
 
         long owned = maker.Product != null ? bank(maker.Product) : 0;
         (Item Item, int Quantity) cost = maker.Costs.FirstOrDefault(c => c.Item.Id == pin.Ingredient);
         long stock = cost.Item != null ? bank(cost.Item) : 0;
         long ToMake(long products) => maker.PerAction > 0 ? (long)Math.Ceiling(Math.Max(0, products) / maker.PerAction) : 0;
         long ToSpend(long items) => cost.Quantity > 0 ? (long)Math.Ceiling(Math.Max(0, items) / (double)cost.Quantity) : 0;
-        long gained = Math.Max(0, owned - pin.Baseline), spent = Math.Max(0, pin.Baseline - stock);
+        // what came in and what went out since the goal was set, counted as it happened (TodoListMod.Track)
+        long gained = pin.Tracked ? pin.Got : Math.Max(0, owned - pin.Baseline), spent = pin.Tracked ? pin.Used : Math.Max(0, pin.Baseline - stock);
         // Recipe Creations counts the products gained since, in actions (the bank cannot tell creations apart)
         long made = maker.PerAction > 0 ? (long)Math.Floor(gained / maker.PerAction) : 0;
         (long actions, string status) = pin.Mode switch
@@ -92,9 +96,18 @@ public static class Planner
                 : Math.Clamp((pin.Baseline - stock) / (double)(pin.Baseline - pin.Amount), 0, 1),
             _ => -1,
         };
-        var plan = new PinPlan { Pin = pin, Maker = maker, Owned = owned, Actions = actions, Ingredient = cost.Item, Status = status, Progress = progress,
+        // done when the goal is met, not when no action is left: an item whose yield per action is unknown has none to count
+        bool met = pin.Mode switch
+        {
+            PinMode.Items => owned >= pin.Amount,
+            PinMode.Gained => gained >= pin.Amount,
+            PinMode.Spent => cost.Item == null || spent >= pin.Amount,
+            PinMode.Left => cost.Item == null || stock <= pin.Amount,
+            _ => made >= pin.Amount,
+        };
+        var plan = new PinPlan { Pin = pin, Maker = maker, Owned = owned, Actions = met ? 0 : actions, Met = met, Ingredient = cost.Item, Status = status, Progress = progress,
             Count = pin.Mode switch { PinMode.Items => owned, PinMode.Gained => gained, PinMode.Spent => spent, PinMode.Left => stock, _ => made } };
-        if (actions <= 0) return plan;
+        if (plan.Actions <= 0) return plan;
 
         var left = new Dictionary<Item, long>();
         var path = new HashSet<Item>();

@@ -362,7 +362,9 @@ public partial class TodoListMod
                 PinMode.Spent or PinMode.Left => Have(ingredient),
                 _ => 0,
             };
+        if (!sameGoal) (pin.Got, pin.Used) = (0, 0);
         pin.Counting = true;
+        pin.Tracked = true;
         pin.Mode = mode;
         pin.Ingredient = ingredient?.Id ?? "";
         pin.Amount = amount;

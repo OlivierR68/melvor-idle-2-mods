@@ -32,9 +32,9 @@ The goal is one of the game's own stop options:
 | Goal | Done when |
 | --- | --- |
 | Recipe Creations | the recipe is done that many times (counted from the products gained since it was added) |
-| Products Gained | the bank holds that many more of the product than when it was added |
+| Products Gained | the bank has received that many of the product since it was added; using them elsewhere takes nothing away |
 | Products Owned | the bank holds that many of the product |
-| Ingredients Spent | that many of the chosen ingredient are used up, counted from when it was added |
+| Ingredients Spent | the skill's actions have used up that many of the chosen ingredient since it was added (selling does not count) |
 | Ingredients Remaining | only that many of the chosen ingredient are left in the bank |
 
 The number starts at 1 and keeps the game's limits: at least 1 for Recipe Creations, more than the bank holds for

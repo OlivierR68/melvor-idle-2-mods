@@ -187,7 +187,7 @@ public partial class TodoListMod
         string info = $"{maker.Skill.DisplayName.Text} · {maker.Name}";
         if (!plan.Done)
         {
-            info += $" · {plan.Actions:N0} action{(plan.Actions == 1 ? "" : "s")}";
+            if (plan.Actions > 0) info += $" · {plan.Actions:N0} action{(plan.Actions == 1 ? "" : "s")}";   // none: its yield per action is unknown
             string own = Planner.Time(plan.OwnSeconds), total = Planner.Time(plan.TotalSeconds);
             if (own != "" && plan.Ingredients.Any(l => l.Seconds > 0)) info += $" ({own})";
             if (total != "") info += $" · total {total}{(plan.Partial ? "+" : "")}";

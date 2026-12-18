@@ -13,9 +13,9 @@ public enum PinMode
     Actions,
     /// <summary>Products Owned: until the bank holds this many of the product.</summary>
     Items,
-    /// <summary>Products Gained: this many more of the product than the bank held when pinned (<see cref="Pin.Baseline"/>).</summary>
+    /// <summary>Products Gained: receive this many of the product (<see cref="Pin.Got"/>).</summary>
     Gained,
-    /// <summary>Ingredients Spent: use up this many of <see cref="Pin.Ingredient"/>, counted from <see cref="Pin.Baseline"/>.</summary>
+    /// <summary>Ingredients Spent: use up this many of <see cref="Pin.Ingredient"/> (<see cref="Pin.Used"/>).</summary>
     Spent,
     /// <summary>Ingredients Remaining: until only this many of <see cref="Pin.Ingredient"/> are left in the bank.</summary>
     Left,
@@ -48,6 +48,15 @@ public sealed class Pin
     public long Baseline { get; set; }
     /// <summary>Whether <see cref="Baseline"/> is set for Recipe Creations (the product) and Ingredients Remaining (the ingredient).</summary>
     public bool Counting { get; set; }
+    /// <summary>
+    /// Products Gained and Recipe Creations: how many of the product the bank received since the goal was set, added up
+    /// as they come, so using them elsewhere takes nothing away.
+    /// </summary>
+    public long Got { get; set; }
+    /// <summary>Ingredients Spent: how many of the ingredient left the bank since the goal was set.</summary>
+    public long Used { get; set; }
+    /// <summary>Whether <see cref="Got"/> and <see cref="Used"/> are counted (pins from before start from their bank difference).</summary>
+    public bool Tracked { get; set; }
     /// <summary>Its completion was announced (cleared when the goal is no longer met, so a new goal announces again).</summary>
     public bool Announced { get; set; }
 }
