@@ -1,0 +1,14 @@
+# The Todo List window, then the Add dialog (Woodcutting's products), its goals, and the skill list.
+press TodoListTab
+wait 40
+shot todo
+button + Todo
+wait 40
+shot dialog
+click 1008 671
+wait 20
+shot goals
+key Escape
+click 960 312
+wait 20
+shot skills

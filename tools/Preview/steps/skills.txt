@@ -1,0 +1,23 @@
+# The Add dialog on each skill that has no recipes, and Herblore (level-locked recipes).
+press TodoListTab
+wait 30
+button + Todo
+wait 30
+option * > Herblore
+wait 10
+shot herblore
+option * > Hunting
+wait 10
+shot hunting
+option * > Thieving
+wait 10
+shot thieving
+option * > Astrology
+wait 10
+shot astrology
+option * > Farming
+wait 10
+shot farming
+option * > Ranching
+wait 10
+shot ranching

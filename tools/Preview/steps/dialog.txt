@@ -1,0 +1,5 @@
+press TodoListTab
+wait 30
+button + Todo
+wait 40
+shot dialog

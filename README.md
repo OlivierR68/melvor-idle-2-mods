@@ -59,11 +59,29 @@ If Windows refuses to run scripts: `powershell -ExecutionPolicy Bypass -File .\r
 mod's project (and in the table above) before a new release, then commit the new zip: `install.ps1` installs a
 mod again only when that version changed.
 
+## Preview
+
+`tools/Preview/preview.ps1` shows a mod in the game without restarting it: it builds the mods named into a copy of
+the game (`C:\Projets\melvor-idle-2\preview-game`, made on the first run), runs that copy on a hidden Windows
+desktop with no sound, opens the most recent character, follows a steps file and writes screenshots. The real game
+can stay open.
+
+```
+.\tools\Preview\preview.ps1 TodoList -Steps .\tools\Preview\steps\todolist.txt
+.\tools\Preview\preview.ps1 TodoList -Character Beryth -Refresh   # -Refresh: copy the game again after an update
+```
+
+The copy has its own user folder (`%APPDATA%\Games By Malcs\Melvor Idle 2 Preview`). It reads the saves from Steam
+Cloud when it starts, and its `_Preview` mod then unlinks Steam Cloud, so nothing it saves reaches the real saves.
+The steps are listed in [tools/Preview/steps/README.md](tools/Preview/steps/README.md); screenshots and
+`preview.txt` go to `%TEMP%\mi2-preview`.
+
 ## Layout
 
 ```
 mods/
   <ModName>/        one folder per mod: its project, README and any tests
+tools/Preview/      off-screen preview of mods in a copy of the game (preview.ps1)
 releases/           the built mods, one zip each (release.ps1)
 release.ps1         makes the zips
 install.ps1         installs the zips whose version changed into the game
