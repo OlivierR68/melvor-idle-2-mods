@@ -8,7 +8,7 @@ C# mods for Melvor Idle 2, loaded by [Melvor Mod Loader](https://github.com/falo
 | [Collier's Pickaxe](mods/ColliersPickaxe) | 0.1.4 | A new Mining tool: +1 Coal each time a rock breaks (+2 once repaired at Smithing 72). Found damaged in Geodes, about as rare as the Gold Nugget. |
 | [Dynamic Drop Chances](mods/DynamicDropChance) | 0.4.1 | The longer a rare drop takes, the more likely it gets: enemy and dungeon drops, skilling drops (nests, geodes, fishing specials, pickpocket rares, Heist drops...) and the contents of geodes, nests and chests. Skill pets get likelier as the skill's XP grows. Ported from Isaac Oldwood's Melvor Idle mod. |
 | [Ntfy Me](mods/NtfyMe) | 0.3.0 | Sends a notification to your phone or tablet through [ntfy](https://ntfy.sh) (the public server or your own) when an item drops, the bank reaches or falls to an amount, a skill levels up, a mastery task completes or a Mastery Guild rank is reached. |
-| [Todo List](mods/TodoList) | 0.1.1 | Pin recipes with one of the game's goals (Recipe Creations, Products Gained or Owned, Ingredients Spent or Remaining) from a recipe page or any skill's list, and Mastery Guild tasks from their card's pin; a Todo tab right of Guide shows what each still needs from the bank, ingredient by ingredient, and the rough time to gather or make what is missing. |
+| [Todo List](mods/TodoList) | 0.1.2 | Pin recipes with one of the game's goals (Recipe Creations, Products Gained or Owned, Ingredients Spent or Remaining) from a recipe page or any skill's list, and Mastery Guild tasks from their card's pin; a Todo tab right of Guide shows what each still needs from the bank, ingredient by ingredient, and the rough time to gather or make what is missing. |
 
 ## Install a mod
 

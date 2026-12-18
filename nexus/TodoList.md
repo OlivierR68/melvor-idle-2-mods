@@ -1,6 +1,6 @@
 # Todo List
 
-**Version:** 0.1.1
+**Version:** 0.1.2
 
 ## Summary
 
@@ -79,9 +79,15 @@ Upload these from [`img/TodoList`](img/TodoList), in this order, with their capt
 
 ## File description
 
-Todo List 0.1.1. Extract into the Melvor Idle 2 game folder (it holds `mods\TodoList\TodoList.dll`).
+Todo List 0.1.2. Extract into the Melvor Idle 2 game folder (it holds `mods\TodoList\TodoList.dll`).
 
 ## Changelog
+
+**0.1.2**
+
+- Fixed: hovering Hunting's trapless toggle crashed the mod, which then stopped adding its buttons and pins (such as
+  + Todo on Runecrafting) until the game restarted.
+- If one part of the mod ever fails, it is logged and the rest keeps working.
 
 **0.1.1**
 
